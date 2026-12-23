@@ -11,7 +11,7 @@
 [![Runtime deps 0](https://img.shields.io/badge/runtime%20deps-0-1f6feb)](pyproject.toml)
 [![Lighthouse 100](https://img.shields.io/badge/workbench%20Lighthouse-a11y%20%C2%B7%20bp%20%C2%B7%20seo%20100-2ea043)](https://meruyert5.github.io/interlock/)
 
-![Interlock workbench hero: the drawn Interlock wordmark and "Every call checked. Every block explained.", the 153/153 result, and a celadon plate showing the pin stack exploded — bible cap, spring, driver pin, dashed shear line, key pin and the yellow key](docs/assets/workbench-hero.png)
+![Interlock workbench hero: on a signal-yellow field, the headline "Every call checked. Every block explained." beside a cream plate showing the screenprinted exploded pin stack — ink bible cap, yellow coil spring, steel driver pin, dashed shear line, brass key pin and yellow key](docs/assets/workbench-hero.png)
 
 **[Open the live workbench →](https://meruyert5.github.io/interlock/)**
 
@@ -19,7 +19,7 @@ Interlock is a **pre-tool-call guardrail for AI agents**. Every tool call arrive
 
 It runs in three places:
 
-- **Workbench** — [meruyert5.github.io/interlock](https://meruyert5.github.io/interlock/): bring one of seven keys to a pin-tumbler cutaway and read the stamped verdict
+- **Workbench** — [meruyert5.github.io/interlock](https://meruyert5.github.io/interlock/): bring one of seven keys to a screenprinted pin-tumbler cutaway and read the verdict
 - **MCP stdio proxy** — put it between an MCP client and an upstream tool server:
   `interlock proxy --policy interlock.toml -- python server.py`
 - **Python library** — `Guard(load_policy(...)).authorize(tool, arguments)` or `.require(...)`
@@ -51,7 +51,7 @@ It runs in three places:
 | A working MCP stdio proxy that blocks before the upstream server runs | A general MCP gateway (no HTTP/SSE, auth or tool rewriting) |
 | A labelled bypass corpus with a measured result | An independent red-team evaluation of the tool |
 | A JSONL audit log of every decision, with hashed arguments | A tamper-evident or compliance-grade audit system |
-| A small bright workbench generated from the real policy | A dashboard, product UI or hosted service |
+| A signal-yellow screenprint workbench generated from the real policy | A dashboard, product UI or hosted service |
 
 ## At a glance
 
@@ -62,20 +62,20 @@ It runs in three places:
 | **Value kinds** | `string`, `path`, `url`, `host`, `email` |
 | **Interfaces** | `interlock` CLI (`check`, `eval`, `audit`, `proxy`), Python `Guard`, MCP stdio proxy |
 | **Bypass corpus** | 153 cases / 6 families (`path`, `url`, `host`, `email`, `default`, `schema`), 153/153 agree |
-| **Workbench** | One static page, no framework: drawn wordmark, pin-tumbler cutaway, pinning chart, bench manual |
+| **Workbench** | One static page, no framework: poster hero, screenprint pin-tumbler sheet, pinning chart, bench terminal |
 | **Tests** | 174 passing: canonicalisers, globs, policy validation, engine, corpus, CLI, end-to-end proxy, site data |
 | **Runtime** | Python 3.11+, standard library only, zero runtime dependencies |
 
 ## The workbench
 
-![Interlock cylinder view: K-05 send_email blocked — the rendered pin-tumbler cutaway shows subject-filter binding in red while the third stack stays dashed; the readout lists the verdict, message, facts and pin stack](docs/assets/workbench-cylinder.png)
+![Interlock cylinder view: K-05 send_email blocked — the screenprinted pin-tumbler cutaway shows subject-filter binding in red while the third stack stays dashed; the readout lists the verdict, message, facts and pin stack](docs/assets/workbench-cylinder.png)
 
-The workbench is a single bright page with one idea carried top to bottom: an open mechanism. A tool call is a key; the policy is the lock. The hero pairs the drawn `Interlock` wordmark, the claim and the corpus result with a rendered exploded pin-stack plate (Fig. 00). The interactive is a rendered cutaway pin tumbler (Fig. 01); the rule book is a pinning chart with a pin-stack glyph per tool; the manual is a titled terminal on ink.
+The workbench is one bright page with one idea carried top to bottom: a signal-yellow print manual for an open mechanism. A tool call is a key; the policy is the lock. Every part is drawn in one screenprint language — ink outlines, halftone dots, hard offset shadows, registration crosses and cream sheets on a yellow field — set in Alfa Slab One, Archivo and Fragment Mono.
 
-- **The hero plate** — an exploded pin stack on celadon enamel: hatched bible cap with screws, coiled spring, steel driver pin, dashed shear line, brass key pin and the yellow key, each with highlights, hard metal tone bands and contact shadows, labelled with ringed leaders. It shows the parts; the next section makes them move.
-- **The cylinder** — seven rendered keys sit on an ink rack (`K-01` to `K-07`). Pick one and the cutaway draws its blade, slides it in and settles the pins inside steel bushings: the plug is banded brass with a milled keyway, springs are coiled wire, drivers are polished steel, key pins are warm brass-ivory. Pass pins sit exactly on the shear line; a binding pin lifts above it and turns red; an optional or unreached check stays dashed; an unlisted tool has no pin stack at all. The readout beside it is the engine's own: **Allowed** or **Blocked**, the message an agent receives, the rule, the cut (`%2e%2e` → `/admin`), the allowed patterns and the pin stack in order.
-- **The rule book** — three moves (cut the key, read the pins, turn or explain) beside a pinning chart generated from all eight tools and eleven checks, one small pin-stack glyph per tool, the canonical `%2e%2e` cut highlighted, and the actual `[tools.read_file]` policy block.
-- **The bench** — a titled terminal with install and run commands, what it is not, and links back to this repository.
+- **The cover** — a claim-led poster hero: *Every call checked. Every block explained.* in ink and brick red beside **Fig. 01**, a cream plate carrying the exploded pin stack: an ink bible cap with yellow bolts, a coiled yellow spring, a steel driver pin, the dashed shear line, a brass key pin and the yellow key over a yellow halftone disc, with ringed leaders. An ink facts rail below carries `153/153`, `8`, `11`, `0`.
+- **The cylinder** — a full-width cream sheet (**Fig. 02**): seven blank cream keys sit on a yellow rack (`K-01` to `K-07`). Pick one and the ink-on-yellow cutaway slides the key in and settles its stacks in steel sleeves: pass pins sit on the shear line, a binding pin lifts and turns red while its label turns red, optional or unreached checks stay dashed, and an unlisted tool shows an empty housing ("no pin stack"). The readout beneath the sheet is the engine's own: **Allowed** or **Blocked**, the message an agent receives, the rule, the cut (`%2e%2e` → `/admin`), the allowed patterns and the pin stack in order.
+- **The rule book** — on cream stock: three moves (cut the key, read the pins, turn or explain) with the canonical `%2e%2e` cut highlighted, beside a ruled pinning chart generated from all eight tools and eleven checks with a bold pin-stack glyph per tool and the actual `[tools.read_file]` policy block.
+- **The bench** — an ink band with a cream terminal card (yellow offset shadow, tokens on `$` prompts), *What it is not*, the test line, and links back to this repository.
 
 Every figure and verdict comes from `scripts/build_site.py` running the real engine over `policies/ops.toml` and `cases/` into `site/data.js`; CI runs `python scripts/build_site.py --check` and fails if the committed data is stale. Screenshots: [`docs/assets/`](docs/assets).
 
@@ -300,7 +300,7 @@ node --check site/interlock.js && node --check site/data.js
 
 CI runs the tests on Python 3.11, 3.12 and 3.13 with Ruff, then an evidence job runs the bypass corpus, CLI smoke checks, the site-data drift check, JavaScript syntax and asset checks, and a high-confidence secret grep. [`pages.yml`](.github/workflows/pages.yml) verifies the data and deploys `site/` to GitHub Pages on every push to `main`.
 
-Workbench QA (2026-12-23): Lighthouse 13.8 gives accessibility 1, best-practices 1 and SEO 1; taste-skill's browser check (`look.mjs`) looks at 1440 / 390 / 1024 / 768 / 320 px and 32 px reflow with no layout findings; all seven keys were clicked in Chrome and checked against `Guard.authorize()`; widths 390 / 768 / 1024 / 1440 px have no horizontal page scroll; `prefers-reduced-motion` keeps the final state. Details in [`docs/design-research.md`](docs/design-research.md).
+Workbench QA (2026-12-23): Lighthouse 13.8 gives accessibility 1, best-practices 1 and SEO 1; taste-skill's browser check (`look.mjs`) looks at 1440 / 390 / 1024 / 768 / 320 px and 32 px reflow with no layout findings (only the deliberate four-line poster headline and the fewer-than-eight-sections depth note remain); all seven keys were clicked in Chrome and checked against `Guard.authorize()`; widths 390 / 768 / 1024 / 1440 px have no horizontal page scroll; `prefers-reduced-motion` keeps the final state. Details in [`docs/design-research.md`](docs/design-research.md).
 
 ## Limits and what it is not
 
@@ -311,7 +311,7 @@ Workbench QA (2026-12-23): Lighthouse 13.8 gives accessibility 1, best-practices
 - **MCP proxy scope.** Newline-delimited JSON-RPC over stdio only (no Streamable HTTP/SSE), one upstream server per proxy, no auth or rate limiting. Batches are rejected, not evaluated. Non-`tools/call` traffic, including `resources/read`, `prompts/get` and `tools/list`, is forwarded untouched.
 - **Audit log.** Append-only JSONL; not tamper-evident, no rotation or retention policy. Raw arguments are hashed, but the offending canonical value of a failed check is recorded and may itself be sensitive.
 - **Corpus.** 153 cases written with the implementation, not by an independent red team. Passing them is a regression signal, not evidence of general security.
-- **Workbench.** A static demonstrator generated from the real policy and corpus (`site/data.js`), not a hosted service; its forms do not execute tools. If the policy or cases change, run `python scripts/build_site.py` (CI fails when the committed data is stale). No analytics, no personal data. The page was directed with the `taste-skill` design skill (art direction, craft rules, drawn wordmark, local browser check) and `design-motion-principles`; the research and token decisions are in [`docs/design-research.md`](docs/design-research.md).
+- **Workbench.** A static demonstrator generated from the real policy and corpus (`site/data.js`), not a hosted service; its forms do not execute tools. If the policy or cases change, run `python scripts/build_site.py` (CI fails when the committed data is stale). No analytics, no personal data. The page was directed with the `taste-skill` design skill (art direction, craft rules, local browser check) and `design-motion-principles`; the research, tokens and decision log are in [`docs/design-research.md`](docs/design-research.md).
 
 ## Repository map
 
@@ -331,7 +331,7 @@ Workbench QA (2026-12-23): Lighthouse 13.8 gives accessibility 1, best-practices
 | `scripts/build_site.py` | Runs the real engine over policy/cases into `site/data.js`; `--check` is the drift gate |
 | `site/` | The workbench: `index.html`, `interlock.css`, `interlock.js`, generated `data.js`, fonts, OG image |
 | `tests/` | 174 tests and the fake upstream server used by proxy tests |
-| `docs/design-research.md` | 42-skill review, visual direction, tokens, decision log, QA record |
+| `docs/design-research.md` | 42-skill review, Interlock Works direction, tokens, decision log, QA record |
 | `docs/assets/` | Workbench screenshots used in this README |
 | `.github/workflows/ci.yml` | Tests, lint, corpus evidence, CLI smoke, site data/JS checks |
 | `.github/workflows/pages.yml` | Verifies site data and deploys `site/` to GitHub Pages |

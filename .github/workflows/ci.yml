@@ -64,9 +64,9 @@ jobs:
           test -f site/interlock.css
           test -f site/assets/og.png
           test -f site/assets/favicon.svg
-          test -f site/assets/fonts/BricolageGrotesque.woff2
-          test -f site/assets/fonts/DMMono-400.woff2
-          test -f site/assets/fonts/DMMono-500.woff2
+          test -f site/assets/fonts/AlfaSlabOne.woff2
+          test -f site/assets/fonts/Archivo.woff2
+          test -f site/assets/fonts/FragmentMono.woff2
       - name: No high-confidence secrets
         run: |
           if git grep -nE 'AKIA[0-9A-Z]{16}|gho_[A-Za-z0-9]{20,}|-----BEGIN (RSA|OPENSSH) PRIVATE KEY-----' -- . ':!README.md'; then
