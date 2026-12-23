@@ -4,303 +4,182 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#efe6d2">
-  <title>Interlock — Cut to fit. Every call checked.</title>
-  <meta name="description" content="Interlock is a pre-tool-call guardrail for AI agents. Every tool call arrives as a key: Interlock cuts it to canonical form, tests it against a TOML policy of checks, and turns only if every pin fits.">
+  <meta name="theme-color" content="#f1f2ee">
+  <title>Interlock — Every call checked. Every block explained.</title>
+  <meta name="description" content="Interlock is a pre-tool-call guardrail for AI agents. It cuts each call's arguments to canonical form, checks them against a TOML policy, and returns allow or block with the rule, the value and the reason.">
   <meta name="author" content="Meruyert Oshayeva">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://meruyert5.github.io/interlock/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Interlock — Cut to fit. Every call checked.">
-  <meta property="og:description" content="A pre-tool-call guardrail for AI agents: cut the key, prove every pin, turn or explain.">
+  <meta property="og:title" content="Interlock — Every call checked. Every block explained.">
+  <meta property="og:description" content="A pre-tool-call guardrail for AI agents: cut the key, check the pins, allow or block with the rule and the reason.">
   <meta property="og:url" content="https://meruyert5.github.io/interlock/">
   <meta property="og:site_name" content="Interlock">
   <meta property="og:image" content="https://meruyert5.github.io/interlock/assets/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Interlock: a brass keyhole plate, a yellow key and a manila key tag stamped K-01.">
+  <meta property="og:image:alt" content="Interlock — Every call checked. Every block explained. A bright page with the wordmark, the tagline and the corpus result 153/153.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Interlock — Cut to fit. Every call checked.">
-  <meta name="twitter:description" content="A pre-tool-call guardrail for AI agents: cut the key, prove every pin, turn or explain.">
+  <meta name="twitter:title" content="Interlock — Every call checked. Every block explained.">
+  <meta name="twitter:description" content="A pre-tool-call guardrail for AI agents: cut the key, check the pins, allow or block with the rule and the reason.">
   <meta name="twitter:image" content="https://meruyert5.github.io/interlock/assets/og.png">
-  <meta name="twitter:image:alt" content="Interlock: a brass keyhole plate, a yellow key and a manila key tag stamped K-01.">
+  <meta name="twitter:image:alt" content="Interlock — Every call checked. Every block explained. A bright page with the wordmark, the tagline and the corpus result 153/153.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/ArchivoBlack.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="interlock.css?v=1">
+  <link rel="preload" href="assets/fonts/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="interlock.css?v=2">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the cutting bench</a>
-  <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="masthead">
-    <a class="wordmark" href="#top" aria-label="Interlock — back to top">
-      <svg class="wordmark-key" viewBox="0 0 44 20" aria-hidden="true">
-        <circle cx="10" cy="10" r="8" fill="#F2BD24" stroke="#121711" stroke-width="2"/>
-        <circle cx="10" cy="10" r="3" fill="#EFE6D2" stroke="#121711" stroke-width="2"/>
-        <path d="M17 7h24v6h-5V9.5h-3V13h-4V9.5h-4V13h-5V7z" fill="#F2BD24" stroke="#121711" stroke-width="2" stroke-linejoin="round"/>
-      </svg>
-      <span class="wordmark-text">INTERLOCK</span>
-    </a>
-    <span class="masthead-sub">PRE-TOOL-CALL GUARDRAIL</span>
-    <nav class="masthead-nav" aria-label="Sections">
-      <a href="#cylinder">The cylinder</a>
-      <a href="#pins">The pins</a>
-      <a href="#bench">The bench</a>
-      <a href="https://github.com/Meruyert5/interlock">GitHub <span aria-hidden="true">↗</span></a>
-    </nav>
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="brand" href="#top">Interlock</a>
+      <nav class="top__nav" aria-label="Sections">
+        <a href="#cylinder">The cylinder</a>
+        <a href="#policy">The rule book</a>
+        <a href="#bench">The bench</a>
+        <a href="https://github.com/Meruyert5/interlock">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
     <!-- ================================================== HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="tag-no">EST. 0.1.0</span> A pre-tool-call guardrail for AI agents</p>
-        <h1 class="hero-title" id="hero-title">
-          <span>Every call</span>
-          <span><mark>checked.</mark></span>
-          <span>Every block</span>
-          <span>explained.</span>
-        </h1>
-        <p class="hero-lede">Interlock is a pre-tool-call guardrail for AI agents. Every tool call arrives as a key: Interlock cuts it to one canonical shape, tests it against a TOML policy of pins, and turns only when every pin reaches the shear line.</p>
-        <div class="hero-actions">
-          <a class="btn btn--yellow" href="#cylinder">Try the cylinder <span aria-hidden="true">↓</span></a>
-          <a class="btn btn--line" href="https://github.com/Meruyert5/interlock">Repository <span aria-hidden="true">↗</span></a>
-        </div>
-        <dl class="spec">
-          <div><dt>Test keys</dt><dd><span data-count="agreed_cases">153</span> / <span data-count="total_cases">153</span></dd></div>
-          <div><dt>Cylinders</dt><dd data-count="tools">8</dd></div>
-          <div><dt>Pins</dt><dd data-count="checks">11</dd></div>
-          <div><dt>Runtime deps</dt><dd data-count="runtime_deps">0</dd></div>
-        </dl>
-      </div>
-
-      <figure class="hero-art">
-        <svg viewBox="0 0 560 620" role="img" aria-label="A brass keyhole plate with a yellow key and a manila key tag stamped K-01 for the tool read_file.">
-          <defs>
-            <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#F2D28B"/>
-              <stop offset=".38" stop-color="#D2A54D"/>
-              <stop offset=".72" stop-color="#AA7D30"/>
-              <stop offset="1" stop-color="#7A561F"/>
-            </linearGradient>
-            <linearGradient id="yellowKey" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#FFE17D"/>
-              <stop offset=".55" stop-color="#F4C12C"/>
-              <stop offset="1" stop-color="#D8A213"/>
-            </linearGradient>
-            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="7" stroke="#121711" stroke-width="1" opacity=".13"/>
-            </pattern>
-          </defs>
-
-          <g fill="none" stroke="#121711" stroke-opacity=".16">
-            <circle cx="300" cy="306" r="286" stroke-width="1.2"/>
-            <circle cx="300" cy="306" r="270" stroke-width="1" stroke-dasharray="2 7"/>
-          </g>
-
-          <!-- escutcheon plate -->
-          <g transform="rotate(-4 312 296)">
-            <rect x="224" y="112" width="200" height="392" rx="100" fill="#121711" opacity=".17"/>
-            <rect x="212" y="98" width="200" height="392" rx="100" fill="url(#brass)" stroke="#121711" stroke-width="4"/>
-            <rect x="212" y="98" width="200" height="392" rx="100" fill="url(#hatch)"/>
-            <rect x="226" y="112" width="172" height="364" rx="86" fill="none" stroke="#121711" stroke-width="1.6" opacity=".55"/>
-            <circle cx="312" cy="132" r="6.5" fill="#121711"/><circle cx="312" cy="132" r="2" fill="#D2A54D"/>
-            <circle cx="312" cy="356" r="6.5" fill="#121711"/><circle cx="312" cy="356" r="2" fill="#D2A54D"/>
-            <circle cx="312" cy="274" r="48" fill="#121711"/>
-            <path d="M289 308 L335 308 L360 440 Q312 460 264 440 Z" fill="#121711"/>
-            <path d="M312 168 v64 M312 356 v54" stroke="#121711" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="2 5"/>
-          </g>
-
-          <!-- string to the tag -->
-          <path d="M300 84 C 404 64, 488 124, 452 264" fill="none" stroke="#2A2318" stroke-width="2.6" stroke-linecap="round"/>
-
-          <!-- key -->
-          <g transform="rotate(31 304 84)">
-            <path d="M284 130 L314 130 L314 176 L328 176 L328 200 L314 200 L314 246 L332 246 L332 270 L314 270 L314 316 L326 316 L326 338 L314 338 L314 386 L328 386 L328 408 L314 408 L314 448 Q310 478 296 492 L284 484 Z" fill="url(#yellowKey)" stroke="#121711" stroke-width="4" stroke-linejoin="round"/>
-            <circle cx="304" cy="84" r="52" fill="url(#yellowKey)" stroke="#121711" stroke-width="4"/>
-            <circle cx="304" cy="84" r="21" fill="#EFE6D2" stroke="#121711" stroke-width="4"/>
-            <path d="M295 142 V462" stroke="#121711" stroke-width="2" opacity=".25"/>
-            <path d="M304 142 V456" stroke="#FFF4C8" stroke-width="1.6" opacity=".55"/>
-          </g>
-          <circle cx="304" cy="66" r="23" fill="none" stroke="#121711" stroke-width="6"/>
-          <path d="M297 52 a23 23 0 0 1 28 -7" fill="none" stroke="#F4C12C" stroke-width="2.2" opacity=".65"/>
-
-          <!-- manila tag -->
-          <g transform="rotate(6 446 362)">
-            <rect x="352" y="266" width="196" height="256" rx="8" fill="#121711" opacity=".16"/>
-            <path d="M352 310 L394 278 L524 278 Q552 278 552 306 L552 514 Q552 522 544 522 L360 522 Q352 522 352 514 Z" fill="#F3E7CB" stroke="#121711" stroke-width="4" stroke-linejoin="round"/>
-            <circle cx="390" cy="300" r="11" fill="#EFE6D2" stroke="#121711" stroke-width="3.2"/>
-            <circle cx="390" cy="300" r="20" fill="none" stroke="#121711" stroke-width="1.4" opacity=".45"/>
-            <text x="372" y="344" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.8" fill="#121711">INTERLOCK KEY CO.</text>
-            <line x1="372" y1="354" x2="532" y2="354" stroke="#121711" stroke-width="1.5"/>
-            <text x="370" y="410" font-family="Archivo Black, Arial Black, sans-serif" font-size="58" letter-spacing="-1.5" fill="#121711">K-01</text>
-            <line x1="372" y1="424" x2="532" y2="424" stroke="#121711" stroke-width="1.4" stroke-dasharray="3 3"/>
-            <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#121711">
-              <text x="372" y="444" opacity=".62">TOOL</text><text x="426" y="444" font-weight="600">read_file</text>
-              <text x="372" y="462" opacity=".62">CUT</text><text x="426" y="462" font-weight="600">path</text>
-              <text x="372" y="480" opacity=".62">RULE</text><text x="426" y="480" font-weight="600">ops.toml</text>
-            </g>
-            <g fill="#121711" transform="translate(372 496)">
-              <rect x="0" y="0" width="2" height="12"/><rect x="4" width="4" height="12"/><rect x="10" width="1.6" height="12"/><rect x="14" width="3" height="12"/><rect x="20" width="1.6" height="12"/><rect x="24" width="5" height="12"/><rect x="32" width="2" height="12"/><rect x="37" width="3" height="12"/><rect x="43" width="1.6" height="12"/><rect x="48" width="4" height="12"/><rect x="56" width="2" height="12"/><rect x="61" width="3" height="12"/><rect x="67" width="1.6" height="12"/><rect x="72" width="5" height="12"/><rect x="80" width="2" height="12"/><rect x="86" width="3" height="12"/>
-            </g>
-          </g>
-
-          <!-- ink stamp -->
-          <g transform="rotate(-9 300 562)">
-            <rect x="192" y="536" width="218" height="46" rx="3" fill="#F0E8D6" fill-opacity=".45" stroke="#C63F2B" stroke-width="4"/>
-            <rect x="198" y="542" width="206" height="34" rx="1.5" fill="none" stroke="#C63F2B" stroke-width="1.4"/>
-            <text x="301" y="566" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="20" letter-spacing="1.5" fill="#C63F2B">CUT &amp; PROVED</text>
-          </g>
-          <text x="38" y="604" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.6" fill="#121711" opacity=".58">PLATE 01 · KEY &amp; ESCUTCHEON · SCALE 1:1</text>
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <h1 class="hero__wordmark" id="hero-title">
+        <span class="sr-only">Interlock</span>
+        <svg viewBox="0 0 3557 709" width="100%" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M0 695L0 35L145 35L145 695L0 695ZM197 695L197 410L196 170L320 170L316 392L325 392Q331 312 351.5 260Q372 208 409.5 182Q447 156 505 156Q591 156 634 214.5Q677 273 677 391L677 695L533 695L533 407Q533 344 514.5 313Q496 282 455 282Q420 282 394.5 306Q369 330 355 382Q341 434 341 519L341 695L197 695ZM918 706Q831 706 787.5 661Q744 616 744 522L744 284L685 284L685 190L693 190Q748 184 771.5 154.5Q795 125 800 65L801 52L887 52L887 170L1012 170L1012 287L887 287L887 509Q887 547 905.5 564Q924 581 952 581Q967 581 982.5 576.5Q998 572 1012 564L1012 692Q983 700 960 703Q937 706 918 706ZM1271 709Q1200 709 1150.5 688Q1101 667 1070 630Q1039 593 1025 545Q1011 497 1011 442Q1011 385 1025.5 333.5Q1040 282 1070 242Q1100 202 1148 179Q1196 156 1261 156Q1326 156 1373 178.5Q1420 201 1448.5 241Q1477 281 1486.5 334.5Q1496 388 1487 452L1100 458L1100 377L1377 371L1357 418Q1362 372 1353 339Q1344 306 1321.5 288.5Q1299 271 1261 271Q1221 271 1196.5 291.5Q1172 312 1161 349Q1150 386 1150 435Q1150 520 1180.5 560Q1211 600 1272 600Q1300 600 1318.5 592.5Q1337 585 1348.5 571.5Q1360 558 1364.5 540Q1369 522 1368 501L1500 509Q1502 544 1491.5 579.5Q1481 615 1454.5 644Q1428 673 1382.5 691Q1337 709 1271 709ZM1530 695L1530 419L1529 170L1655 170L1652 388L1660 388Q1666 303 1684 252.5Q1702 202 1729.5 180Q1757 158 1792 158Q1809 158 1827.5 162.5Q1846 167 1865 177L1857 336Q1837 325 1817 319.5Q1797 314 1780 314Q1746 314 1722 335Q1698 356 1685.5 396.5Q1673 437 1673 495L1673 695L1530 695ZM1886 695L1886 0L2030 0L2030 695L1886 695ZM2287 709Q2212 709 2153.5 678.5Q2095 648 2062.5 587Q2030 526 2030 433Q2030 338 2064 277Q2098 216 2156.5 186Q2215 156 2288 156Q2364 156 2422 186.5Q2480 217 2512.5 278.5Q2545 340 2545 433Q2545 529 2511 590Q2477 651 2418.5 680Q2360 709 2287 709ZM2290 601Q2325 601 2349 582Q2373 563 2386 527Q2399 491 2399 441Q2399 386 2385 348.5Q2371 311 2345.5 290.5Q2320 270 2284 270Q2250 270 2225.5 289Q2201 308 2188.5 344.5Q2176 381 2176 432Q2176 511 2206 556Q2236 601 2290 601ZM2825 709Q2757 709 2707.5 688Q2658 667 2626 629.5Q2594 592 2579 543Q2564 494 2564 438Q2564 381 2579 330.5Q2594 280 2625 240.5Q2656 201 2705.5 178.5Q2755 156 2823 156Q2903 156 2953.5 186.5Q3004 217 3025 265.5Q3046 314 3039 370L2913 381Q2914 344 2903 319.5Q2892 295 2871 282.5Q2850 270 2820 270Q2796 270 2775.5 279Q2755 288 2740 307.5Q2725 327 2717 357.5Q2709 388 2709 431Q2709 486 2723 523.5Q2737 561 2763.5 580.5Q2790 600 2827 600Q2867 600 2888.5 581.5Q2910 563 2918 534.5Q2926 506 2922 476L3055 483Q3060 528 3049 568.5Q3038 609 3010 641Q2982 673 2936 691Q2890 709 2825 709ZM3082 695L3082 0L3223 0L3223 372Q3259 356 3287.5 332.5Q3316 309 3336.5 281Q3357 253 3369.5 224.5Q3382 196 3389 170L3553 170Q3543 208 3522 245.5Q3501 283 3470 315.5Q3439 348 3398.5 374Q3358 400 3310 417L3310 425Q3372 416 3412.5 424.5Q3453 433 3476.5 454Q3500 475 3513 505.5Q3526 536 3533 573L3557 695L3401 695L3389 609Q3384 574 3374.5 544.5Q3365 515 3341 497.5Q3317 480 3269 480L3223 480L3223 695L3082 695Z"/>
         </svg>
-      </figure>
+      </h1>
+
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="hero__result">Every call checked. <span>Every block explained.</span></p>
+          <p class="hero__lede">Interlock is a pre-tool-call guardrail for AI agents. It cuts each call's arguments to canonical form, checks them against a TOML policy, and returns allow or block with the rule, the value and the reason.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#cylinder">Pick a key</a>
+          </div>
+        </div>
+        <aside class="hero__figure" aria-label="Result on the test corpus">
+          <p class="figure__num"><span data-count="agreed_cases">153</span><small>/<span data-count="total_cases">153</span></small></p>
+          <p class="figure__cap">test keys turn as expected</p>
+          <p class="figure__sub"><span data-count="allowed_cases">47</span> allowed · <span data-count="blocked_cases">106</span> blocked · <span data-count="families">6</span> families</p>
+        </aside>
+      </div>
     </section>
 
-    <!-- ================================================== 02 THE CYLINDER -->
-    <section class="cylinder" id="cylinder" aria-labelledby="cylinder-title">
-      <div class="section-inner">
-        <header class="sec-head">
-          <p class="kicker"><span class="tag-no tag-no--ink">02</span> The cylinder</p>
-          <h2 id="cylinder-title">Bring a key to the lock.</h2>
-          <p class="sec-lede">Seven keys are on the rack. Pick one: Interlock slides it into the cylinder, reads every pin against the policy, and turns the bolt only if the cut fits. The verdict, rule and allowed patterns come straight from <code>Guard.authorize()</code> — nothing here is acted out.</p>
-        </header>
+    <!-- ================================================== 01 THE CYLINDER -->
+    <section class="cylinder wrap" id="cylinder" aria-labelledby="cylinder-title">
+      <div class="sec-head sec-head--split">
+        <h2 id="cylinder-title">Bring a key to the lock.</h2>
+        <p>Seven real cases from the test corpus. Pick a key on the rack: the cylinder draws its checks in order, and the verdict is the one <code>Guard.authorize()</code> returns — nothing here is acted out.</p>
+      </div>
 
-        <div class="bench">
-          <div class="lock-stage" id="lock-stage" data-state="idle">
-            <div class="stage-head">
-              <span>Cylinder No. 01</span>
-              <span id="lock-tool">read_file</span>
-              <span id="lock-key-no">Key K-01</span>
-            </div>
-            <div class="lock-canvas">
-              <div class="lock-svg" id="lock-svg" aria-hidden="true"></div>
-              <div class="pin-captions" id="pin-captions"></div>
-            </div>
-            <div class="stage-foot">
-              <span>Shear line · 11 pins in the book</span>
-              <span class="stage-status" id="lock-status">READY</span>
-            </div>
-          </div>
-
-          <aside class="rack" aria-label="Key rack">
-            <div class="rack-head"><span>Key rack</span><span>7 on the hooks</span></div>
-            <div class="rack-list" id="key-rack" role="group" aria-label="Choose a key to try"></div>
-            <div class="rack-foot"><span><span data-count="total_cases">153</span> test keys cut</span><span><span data-count="agreed_cases">153</span> turn as expected</span></div>
-          </aside>
+      <div class="theatre">
+        <div class="rack" role="group" aria-label="Key rack">
+          <div class="rack__list" id="key-rack"></div>
         </div>
 
-        <div class="ticket" id="ticket" data-state="reading" aria-live="polite">
-          <div class="ticket-stamp-wrap" aria-hidden="true"><span class="stamp" id="stamp">READING</span></div>
-          <div class="ticket-body">
-            <p class="ticket-kicker" id="ticket-kicker">KEY K-01 · read_file</p>
-            <p class="ticket-msg" id="ticket-msg">Cutting the key to canonical form…</p>
-            <dl class="ticket-meta" id="ticket-meta"></dl>
+        <div class="stage" id="stage" data-verdict="allow">
+          <div class="stage__bar">
+            <span class="stage__key" id="stage-key">K-01 · read_file</span>
+            <span class="stage__case" id="stage-case">case path-001</span>
           </div>
+          <div class="stage__canvas" id="lock-svg" aria-hidden="true"></div>
+        </div>
+
+        <div class="readout" id="readout"></div>
+      </div>
+      <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ================================================== 02 THE RULE BOOK -->
+    <section class="policy wrap" id="policy" aria-labelledby="policy-title">
+      <div class="sec-head">
+        <h2 id="policy-title">Cut, read, turn.</h2>
+        <p>Every call goes through the same three moves. Eight tools share eleven checks, all declared in one TOML file.</p>
+      </div>
+
+      <div class="policy__grid">
+        <div class="habits">
+          <div class="habit">
+            <h3>Cut the key</h3>
+            <p>Canonical form comes before any rule. Case folds, dot segments resolve, percent escapes decode, international hosts encode, display names drop away. A value that cannot be cut cleanly fails closed.</p>
+            <p class="example"><code>"https://api.acme.example/v1/%2e%2e/admin"</code><span class="arrow" aria-hidden="true">→</span><code>"https://api.acme.example/admin"</code></p>
+          </div>
+          <div class="habit">
+            <h3>Read the pins</h3>
+            <p>Each tool has its own pin stack, read in order. A missing field binds unless the check is optional; every item in a list must line up. Deny patterns are tried before allow patterns.</p>
+          </div>
+          <div class="habit">
+            <h3>Turn, or explain</h3>
+            <p>Every pin on the shear line opens the call with rule <code>policy</code>. One binding pin stops it and returns the check, the canonical value and the patterns that would have passed.</p>
+          </div>
+        </div>
+
+        <div class="chart">
+          <div class="chart__head">
+            <h3>Every check, in order</h3>
+            <span class="chart__count"><span data-count="tools">8</span> tools · <span data-count="checks">11</span> checks</span>
+          </div>
+          <div id="pin-chart"></div>
+          <details class="details">
+            <summary><span>Read the <code>read_file</code> rule from <code>ops.toml</code></span></summary>
+            <pre id="policy-excerpt" tabindex="0"></pre>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- ================================================== 03 THE PINS -->
-    <section class="pins" id="pins" aria-labelledby="pins-title">
-      <div class="section-inner">
-        <header class="sec-head">
-          <p class="kicker"><span class="tag-no">03</span> The pins</p>
-          <h2 id="pins-title">Cut first. Prove every pin.</h2>
-          <p class="sec-lede">A key that merely looks close will not turn. Eight cylinders share one rule book of eleven pins, and three habits decide every call.</p>
-        </header>
-
-        <div class="pins-grid">
-          <ol class="principles">
-            <li>
-              <span class="p-no" aria-hidden="true">01</span>
-              <div>
-                <h3>Cut the key</h3>
-                <p>Canonical form comes before any rule. Case folds, dot segments resolve, percent escapes decode, international hosts encode, email display names drop away. If a value cannot be cut cleanly, the key fails closed.</p>
-                <p class="cut-example"><code>"https://api.acme.example/v1/%2e%2e/admin"</code><span class="cut-arw" aria-hidden="true">→</span><code>"https://api.acme.example/admin"</code></p>
-              </div>
-            </li>
-            <li>
-              <span class="p-no" aria-hidden="true">02</span>
-              <div>
-                <h3>Read the pins</h3>
-                <p>Each tool has its own pin stack, read in order. A missing field binds unless the check is optional; every item in a list must line up. Deny patterns are tried before allow patterns, so a deny match never passes on an allowlist.</p>
-              </div>
-            </li>
-            <li>
-              <span class="p-no" aria-hidden="true">03</span>
-              <div>
-                <h3>Turn, or explain</h3>
-                <p>Every pin on the shear line opens the call with rule <code>policy</code>. One binding pin stops it and returns the check, the canonical value and the patterns that would have passed. Monitor mode logs <code>would_block</code> and forwards the call instead.</p>
-              </div>
-            </li>
-          </ol>
-
-          <div class="chart">
-            <div class="chart-head"><span>Pinning chart</span><span><span data-count="tools">8</span> tools · <span data-count="checks">11</span> pins</span></div>
-            <div class="pin-chart" id="pin-chart"></div>
-            <details class="excerpt">
-              <summary>Policy cut — <code>read_file</code> from <code>ops.toml</code></summary>
-              <pre id="policy-excerpt" tabindex="0"></pre>
-            </details>
-          </div>
-        </div>
+    <!-- ================================================== 03 THE BENCH -->
+    <section class="bench wrap" id="bench" aria-labelledby="bench-title">
+      <div class="sec-head sec-head--split">
+        <h2 id="bench-title">Take it to your bench.</h2>
+        <p>Python 3.11+, standard library only, MIT. One policy file, one guard, four commands.</p>
       </div>
-    </section>
 
-    <!-- ================================================== 04 THE BENCH -->
-    <section class="bench-sec" id="bench" aria-labelledby="bench-title">
-      <div class="section-inner">
-        <header class="sec-head sec-head--dark">
-          <p class="kicker"><span class="tag-no tag-no--ink">04</span> The bench</p>
-          <h2 id="bench-title">Take it to your bench.</h2>
-          <p class="sec-lede">Python 3.11+, standard library only, MIT. One policy file, one guard, four commands.</p>
-        </header>
+      <div class="bench__grid">
+        <pre class="cmd" tabindex="0" aria-label="Command line quickstart"><span class="p">$</span> git clone https://github.com/Meruyert5/interlock.git
+<span class="p">$</span> cd interlock &amp;&amp; python -m pip install -e .
 
-        <div class="bench-grid">
-          <div class="terminal" aria-label="Command line quickstart">
-<pre tabindex="0"><span class="c">$</span> git clone https://github.com/Meruyert5/interlock.git
-<span class="c">$</span> cd interlock &amp;&amp; python -m pip install -e .
-
-<span class="c"># prove one call  (exit 0 allow · 2 block · 1 error)</span>
-<span class="c">$</span> interlock check -p policies/ops.toml -t read_file \
+<span class="c"># one call: exit 0 allow, 2 block, 1 error</span>
+<span class="p">$</span> interlock check -p policies/ops.toml -t read_file \
     --args '{"path": "/workspace/app/main.py"}'
-allowed: read_file [policy] all checks passed
+<span class="o">allowed: read_file [policy] all checks passed</span>
 
-<span class="c"># run the proving corpus</span>
-<span class="c">$</span> interlock eval -p policies/ops.toml cases/
-cases 153 | agree 153 | miss 0
+<span class="c"># the test corpus</span>
+<span class="p">$</span> interlock eval -p policies/ops.toml cases/
+<span class="o">cases 153 | agree 153 | miss 0</span>
 
-<span class="c"># read the register, or relay an MCP server</span>
-<span class="c">$</span> interlock audit --log decisions.jsonl
-<span class="c">$</span> interlock proxy -p policies/ops.toml -- python server.py</pre>
-          </div>
+<span class="c"># relay an MCP server, or read an audit log</span>
+<span class="p">$</span> interlock proxy -p policies/ops.toml -- python server.py
+<span class="p">$</span> interlock audit --log decisions.jsonl</pre>
 
-          <div class="bench-notes">
-            <h3>What it is not</h3>
-            <ul>
-              <li>A sandbox. Allowed calls reach the tool unchanged; the policy is only as good as the fields it checks.</li>
-              <li>A content filter. It never sees prompts, tool output or model reasoning.</li>
-              <li>A full MCP gateway. Stdio only, one upstream server, batches rejected, no auth.</li>
-            </ul>
-            <p class="bench-fine">Tested and tidy: <span data-count="tests">174</span> tests · Ruff clean · CI on Python 3.11–3.13 · the workbench data is generated from the policy and checked in CI.</p>
-            <div class="bench-links">
-              <a class="btn btn--yellow" href="https://github.com/Meruyert5/interlock">Repository <span aria-hidden="true">↗</span></a>
-              <a class="btn btn--ghost-dark" href="https://github.com/Meruyert5/interlock#readme">Read the README</a>
-            </div>
+        <div class="bench__notes">
+          <h3>What it is not</h3>
+          <ul>
+            <li><b>Not a sandbox.</b> Allowed calls reach the tool unchanged; the policy is only as good as the fields it checks.</li>
+            <li><b>Not a content filter.</b> It never sees prompts, tool output or model reasoning.</li>
+            <li><b>Not a full MCP gateway.</b> Stdio only, one upstream server, batches rejected, no auth.</li>
+          </ul>
+          <p class="bench__fine"><span data-count="tests">174</span> tests · Ruff clean · CI on Python 3.11–3.13 · the workbench data is generated from the policy and cases and checked in CI.</p>
+          <div class="bench__links">
+            <a class="btn" href="https://github.com/Meruyert5/interlock">Repository <span aria-hidden="true">↗</span></a>
+            <a class="textlink" href="https://github.com/Meruyert5/interlock#readme">Read the README</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="colophon">
-    <span>INTERLOCK <span class="col-dot">·</span> v<span data-count="version">0.1.0</span></span>
-    <span>MIT © 2026 Meruyert Oshayeva</span>
+  <footer class="footer wrap">
+    <p>Interlock · v<span data-count="version">0.1.0</span></p>
+    <p>MIT © 2026 Meruyert Oshayeva</p>
   </footer>
 
-  <noscript><p class="noscript">The key rack and cylinder need JavaScript. The repository README carries the same policy, corpus results and quickstart in plain Markdown.</p></noscript>
+  <noscript><p class="noscript">The key rack and cylinder need JavaScript. The repository README carries the policy, corpus results and quickstart in plain Markdown.</p></noscript>
   <script src="data.js"></script>
   <script src="interlock.js" defer></script>
 </body>
