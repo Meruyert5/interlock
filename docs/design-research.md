@@ -10,7 +10,8 @@ near-black + magenta oscilloscope).
 Pinterest was browsed in the real Chrome session. Pin detail pages and pin
 clicks are login-walled on this machine (Pinterest shows the "Welcome to
 Pinterest" dialog and drops anonymous pin navigation), so the evidence is taken
-from the **public search result grids** (saved as screenshots while researching)
+from the **public search result grids** (captured as temporary session screenshots
+while researching; not committed here because the pins are third-party images)
 and from the public sources the pins/board names pointed to. No login-walled
 page is claimed to have been read.
 
@@ -31,7 +32,8 @@ page is claimed to have been read.
 **Research limitation, stated plainly:** pin captions and source links could not
 be opened (login wall / pin click reset to the public grid). The grid previews
 and the public signal-box sources gave the visual evidence and the domain
-vocabulary. The preserved screenshots are the contact sheets for this round.
+vocabulary. Those captured grid screenshots were the contact sheets for this
+round and are not committed.
 
 ## Evidence table (Observed → Decision)
 
