@@ -47,26 +47,136 @@
   <main id="main">
     <!-- ================================================== HERO -->
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
-      <h1 class="hero__wordmark" id="hero-title">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <h1 class="hero__wordmark" id="hero-title">
         <span class="sr-only">Interlock</span>
         <svg viewBox="0 0 3557 709" width="100%" aria-hidden="true" focusable="false">
           <path fill="currentColor" d="M0 695L0 35L145 35L145 695L0 695ZM197 695L197 410L196 170L320 170L316 392L325 392Q331 312 351.5 260Q372 208 409.5 182Q447 156 505 156Q591 156 634 214.5Q677 273 677 391L677 695L533 695L533 407Q533 344 514.5 313Q496 282 455 282Q420 282 394.5 306Q369 330 355 382Q341 434 341 519L341 695L197 695ZM918 706Q831 706 787.5 661Q744 616 744 522L744 284L685 284L685 190L693 190Q748 184 771.5 154.5Q795 125 800 65L801 52L887 52L887 170L1012 170L1012 287L887 287L887 509Q887 547 905.5 564Q924 581 952 581Q967 581 982.5 576.5Q998 572 1012 564L1012 692Q983 700 960 703Q937 706 918 706ZM1271 709Q1200 709 1150.5 688Q1101 667 1070 630Q1039 593 1025 545Q1011 497 1011 442Q1011 385 1025.5 333.5Q1040 282 1070 242Q1100 202 1148 179Q1196 156 1261 156Q1326 156 1373 178.5Q1420 201 1448.5 241Q1477 281 1486.5 334.5Q1496 388 1487 452L1100 458L1100 377L1377 371L1357 418Q1362 372 1353 339Q1344 306 1321.5 288.5Q1299 271 1261 271Q1221 271 1196.5 291.5Q1172 312 1161 349Q1150 386 1150 435Q1150 520 1180.5 560Q1211 600 1272 600Q1300 600 1318.5 592.5Q1337 585 1348.5 571.5Q1360 558 1364.5 540Q1369 522 1368 501L1500 509Q1502 544 1491.5 579.5Q1481 615 1454.5 644Q1428 673 1382.5 691Q1337 709 1271 709ZM1530 695L1530 419L1529 170L1655 170L1652 388L1660 388Q1666 303 1684 252.5Q1702 202 1729.5 180Q1757 158 1792 158Q1809 158 1827.5 162.5Q1846 167 1865 177L1857 336Q1837 325 1817 319.5Q1797 314 1780 314Q1746 314 1722 335Q1698 356 1685.5 396.5Q1673 437 1673 495L1673 695L1530 695ZM1886 695L1886 0L2030 0L2030 695L1886 695ZM2287 709Q2212 709 2153.5 678.5Q2095 648 2062.5 587Q2030 526 2030 433Q2030 338 2064 277Q2098 216 2156.5 186Q2215 156 2288 156Q2364 156 2422 186.5Q2480 217 2512.5 278.5Q2545 340 2545 433Q2545 529 2511 590Q2477 651 2418.5 680Q2360 709 2287 709ZM2290 601Q2325 601 2349 582Q2373 563 2386 527Q2399 491 2399 441Q2399 386 2385 348.5Q2371 311 2345.5 290.5Q2320 270 2284 270Q2250 270 2225.5 289Q2201 308 2188.5 344.5Q2176 381 2176 432Q2176 511 2206 556Q2236 601 2290 601ZM2825 709Q2757 709 2707.5 688Q2658 667 2626 629.5Q2594 592 2579 543Q2564 494 2564 438Q2564 381 2579 330.5Q2594 280 2625 240.5Q2656 201 2705.5 178.5Q2755 156 2823 156Q2903 156 2953.5 186.5Q3004 217 3025 265.5Q3046 314 3039 370L2913 381Q2914 344 2903 319.5Q2892 295 2871 282.5Q2850 270 2820 270Q2796 270 2775.5 279Q2755 288 2740 307.5Q2725 327 2717 357.5Q2709 388 2709 431Q2709 486 2723 523.5Q2737 561 2763.5 580.5Q2790 600 2827 600Q2867 600 2888.5 581.5Q2910 563 2918 534.5Q2926 506 2922 476L3055 483Q3060 528 3049 568.5Q3038 609 3010 641Q2982 673 2936 691Q2890 709 2825 709ZM3082 695L3082 0L3223 0L3223 372Q3259 356 3287.5 332.5Q3316 309 3336.5 281Q3357 253 3369.5 224.5Q3382 196 3389 170L3553 170Q3543 208 3522 245.5Q3501 283 3470 315.5Q3439 348 3398.5 374Q3358 400 3310 417L3310 425Q3372 416 3412.5 424.5Q3453 433 3476.5 454Q3500 475 3513 505.5Q3526 536 3533 573L3557 695L3401 695L3389 609Q3384 574 3374.5 544.5Q3365 515 3341 497.5Q3317 480 3269 480L3223 480L3223 695L3082 695Z"/>
         </svg>
-      </h1>
-
-      <div class="hero__grid">
-        <div class="hero__copy">
+          </h1>
           <p class="hero__result">Every call checked. <span>Every block explained.</span></p>
           <p class="hero__lede">Interlock is a pre-tool-call guardrail for AI agents. It cuts each call's arguments to canonical form, checks them against a TOML policy, and returns allow or block with the rule, the value and the reason.</p>
-          <div class="hero__actions">
+          <div class="hero__foot">
             <a class="btn" href="#cylinder">Pick a key</a>
+            <p class="hero__figure" aria-label="Result on the test corpus">
+              <span class="figure__num"><span data-count="agreed_cases">153</span><small>/<span data-count="total_cases">153</span></small></span>
+              <span class="figure__text"><b>test keys turn as expected</b><span><span data-count="allowed_cases">47</span> allowed · <span data-count="blocked_cases">106</span> blocked · <span data-count="families">6</span> families</span></span>
+            </p>
           </div>
         </div>
-        <aside class="hero__figure" aria-label="Result on the test corpus">
-          <p class="figure__num"><span data-count="agreed_cases">153</span><small>/<span data-count="total_cases">153</span></small></p>
-          <p class="figure__cap">test keys turn as expected</p>
-          <p class="figure__sub"><span data-count="allowed_cases">47</span> allowed · <span data-count="blocked_cases">106</span> blocked · <span data-count="families">6</span> families</p>
-        </aside>
+
+        <figure class="hero__plate">
+          <svg class="plate" viewBox="0 0 560 580" role="img" aria-label="Exploded pin stack: a bible cap, a coiled spring, a steel driver pin, the dashed shear line, a brass key pin and the yellow key with a cut blade beneath.">
+            <defs>
+              <linearGradient id="hxEnamel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#dcebe4"/><stop offset=".55" stop-color="#cfe1d9"/><stop offset="1" stop-color="#b9d3c9"/>
+              </linearGradient>
+              <linearGradient id="hxSteel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f4f8f9"/><stop offset=".38" stop-color="#cfdde3"/><stop offset=".42" stop-color="#a9bec9"/><stop offset="1" stop-color="#728d9b"/>
+              </linearGradient>
+              <linearGradient id="hxBone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffbf0"/><stop offset=".5" stop-color="#f6e8c8"/><stop offset="1" stop-color="#dcc495"/>
+              </linearGradient>
+              <linearGradient id="hxBible" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d9eae2"/><stop offset=".5" stop-color="#bdd6cc"/><stop offset="1" stop-color="#98b9ac"/>
+              </linearGradient>
+              <linearGradient id="hxKey" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffec9a"/><stop offset=".34" stop-color="#ffd557"/><stop offset=".62" stop-color="#ffc93c"/><stop offset="1" stop-color="#d9a018"/>
+              </linearGradient>
+              <pattern id="hxHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#152229" stroke-width="1.2" opacity=".13"/>
+              </pattern>
+              <pattern id="hxDots" width="26" height="26" patternUnits="userSpaceOnUse">
+                <circle cx="13" cy="13" r="1.2" fill="#152229" opacity=".16"/>
+              </pattern>
+              <filter id="hxSoft" x="-40%" y="-40%" width="180%" height="190%">
+                <feGaussianBlur stdDeviation="6"/>
+              </filter>
+            </defs>
+
+            <!-- plate -->
+            <rect x="8" y="8" width="544" height="564" rx="38" fill="url(#hxEnamel)" stroke="#152229" stroke-width="3.6"/>
+            <rect x="13" y="13" width="534" height="554" rx="34" fill="url(#hxDots)"/>
+            <rect x="15" y="15" width="530" height="550" rx="32" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/>
+            <g stroke="#152229" stroke-width="1.7" opacity=".42" stroke-linecap="round">
+              <path d="M29 36h12M35 30v12"/><path d="M519 36h12M525 30v12"/>
+              <path d="M29 544h12M35 538v12"/><path d="M519 544h12M525 538v12"/>
+            </g>
+
+            <!-- axis, shear line -->
+            <line x1="250" y1="60" x2="250" y2="356" stroke="#152229" stroke-width="1.5" stroke-dasharray="2 8" opacity=".42" stroke-linecap="round"/>
+            <line x1="250" y1="362" x2="250" y2="392" stroke="#152229" stroke-width="1.5" stroke-dasharray="2 7" opacity=".42" stroke-linecap="round"/>
+            <line x1="172" y1="272" x2="330" y2="272" stroke="#152229" stroke-width="2" stroke-dasharray="7 7" opacity=".6"/>
+            <path d="M172 265v14M330 265v14" stroke="#152229" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+
+            <!-- bible cap -->
+            <rect x="187" y="50" width="132" height="52" rx="15" fill="#152229" opacity=".2" filter="url(#hxSoft)"/>
+            <rect x="184" y="44" width="132" height="52" rx="15" fill="url(#hxBible)" stroke="#152229" stroke-width="3.6"/>
+            <rect x="184" y="44" width="132" height="52" rx="15" fill="url(#hxHatch)"/>
+            <path d="M199 53H301" stroke="#fff" stroke-opacity=".62" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="204" cy="73" r="5.6" fill="url(#hxSteel)" stroke="#152229" stroke-width="2.2"/>
+            <path d="M200 71l8 4" stroke="#152229" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="296" cy="73" r="5.6" fill="url(#hxSteel)" stroke="#152229" stroke-width="2.2"/>
+            <path d="M293 76l6-6" stroke="#152229" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="232" y="80" width="36" height="20" rx="7" fill="#101a20" stroke="#152229" stroke-width="2.4"/>
+            <path d="M240 87h20" stroke="#fff" stroke-opacity=".18" stroke-width="1.6" stroke-linecap="round"/>
+
+            <!-- spring -->
+            <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M250 98L228 105L272 114L228 123L272 132L228 141L272 150L228 159L272 168L228 175L250 182" stroke="#152229" stroke-width="7.2"/>
+              <path d="M250 98L228 105L272 114L228 123L272 132L228 141L272 150L228 159L272 168L228 175L250 182" stroke="#e2ecef" stroke-width="3.4"/>
+              <path d="M249 96.5L227 103.5L271 112.5L227 121.5L271 130.5L227 139.5L271 148.5L227 157.5L271 166.5L227 173.5L249 180.5" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>
+            </g>
+
+            <!-- driver pin -->
+            <rect x="224" y="197" width="58" height="60" rx="9" fill="#152229" opacity=".22" filter="url(#hxSoft)"/>
+            <rect x="221" y="192" width="58" height="60" rx="9" fill="url(#hxSteel)" stroke="#152229" stroke-width="3.6"/>
+            <rect x="228" y="200" width="7" height="44" rx="3.5" fill="#fff" opacity=".62"/>
+            <path d="M227 238H273" stroke="#152229" stroke-width="1.6" opacity=".2"/>
+            <path d="M227 242H273" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/>
+
+            <!-- key pin -->
+            <rect x="224" y="297" width="58" height="64" rx="9" fill="#152229" opacity=".22" filter="url(#hxSoft)"/>
+            <rect x="221" y="292" width="58" height="64" rx="9" fill="url(#hxBone)" stroke="#152229" stroke-width="3.6"/>
+            <rect x="228" y="300" width="7" height="48" rx="3.5" fill="#fff" opacity=".72"/>
+            <path d="M227 340H273" stroke="#152229" stroke-width="1.6" opacity=".18"/>
+            <path d="M227 344H273" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+
+            <!-- key -->
+            <circle cx="104" cy="440" r="56" fill="#152229" opacity=".24" filter="url(#hxSoft)"/>
+            <path d="M104 384L160 384L160 402L212 402L212 384L224 384L224 396L276 396L276 384L292 384L292 410L344 410L344 384L430 384L408 456L104 456Z" fill="url(#hxKey)" stroke="#152229" stroke-width="4.4" stroke-linejoin="round"/>
+            <path d="M124 438H388" stroke="#152229" stroke-width="2.2" opacity=".2" stroke-linecap="round"/>
+            <path d="M124 442H388" stroke="#fff" stroke-opacity=".42" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M128 388H156M214 388H222M278 388H290M346 388H424" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="104" cy="432" r="56" fill="url(#hxKey)" stroke="#152229" stroke-width="4.4"/>
+            <circle cx="104" cy="432" r="45" fill="none" stroke="#152229" stroke-width="1.6" opacity=".22"/>
+            <path d="M58.9 415.6A48 48 0 0 1 120.4 386.9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="104" cy="432" r="22" fill="#cfe1d9" stroke="#152229" stroke-width="4"/>
+            <path d="M87.1 425.8A18 18 0 0 1 110.2 415.1" fill="none" stroke="#152229" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+            <path d="M120.9 438.2A18 18 0 0 1 110.2 448.9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
+
+            <!-- labels -->
+            <g fill="none" stroke="#152229" stroke-width="1.6" opacity=".5">
+              <path d="M350 74L323 70"/><path d="M350 139L280 132"/><path d="M350 225L287 222"/>
+              <path d="M350 275L338 272"/><path d="M350 327L287 324"/>
+            </g>
+            <g fill="#dfece5" stroke="#152229" stroke-width="1.6">
+              <circle cx="318" cy="70" r="3.2"/><circle cx="275" cy="132" r="3.2"/><circle cx="283" cy="222" r="3.2"/>
+              <circle cx="333" cy="272" r="3.2"/><circle cx="283" cy="324" r="3.2"/>
+            </g>
+            <g font-family="Bricolage Grotesque, sans-serif" font-size="16.5" font-weight="600" fill="#152229">
+              <text x="360" y="78">bible</text>
+              <text x="360" y="143">spring</text>
+              <text x="360" y="228">driver pin</text>
+              <text x="360" y="279">shear line</text>
+              <text x="360" y="331">key pin</text>
+              <text x="104" y="524" text-anchor="middle">key</text>
+            </g>
+            <text x="46" y="548" font-family="Bricolage Grotesque, sans-serif" font-size="13.5" font-weight="600" fill="#152229" opacity=".62">Fig. 00 — pin stack, exploded</text>
+            <text x="512" y="548" text-anchor="end" font-family="Bricolage Grotesque, sans-serif" font-size="12.5" font-weight="500" fill="#152229" opacity=".5">light: upper left</text>
+          </svg>
+        </figure>
       </div>
     </section>
 
@@ -107,7 +217,7 @@
           <div class="habit">
             <h3>Cut the key</h3>
             <p>Canonical form comes before any rule. Case folds, dot segments resolve, percent escapes decode, international hosts encode, display names drop away. A value that cannot be cut cleanly fails closed.</p>
-            <p class="example"><code>"https://api.acme.example/v1/%2e%2e/admin"</code><span class="arrow" aria-hidden="true">→</span><code>"https://api.acme.example/admin"</code></p>
+            <p class="example"><code>"https://api.acme.example/v1/<mark>%2e%2e</mark>/admin"</code><span class="arrow" aria-hidden="true">→</span><code>"https://api.acme.example/admin"</code></p>
           </div>
           <div class="habit">
             <h3>Read the pins</h3>
@@ -141,7 +251,9 @@
       </div>
 
       <div class="bench__grid">
-        <pre class="cmd" tabindex="0" aria-label="Command line quickstart"><span class="p">$</span> git clone https://github.com/Meruyert5/interlock.git
+        <div class="terminal">
+          <div class="terminal__bar"><span>Quickstart</span><span>bash</span></div>
+          <pre class="cmd" tabindex="0" aria-label="Command line quickstart"><span class="p">$</span> git clone https://github.com/Meruyert5/interlock.git
 <span class="p">$</span> cd interlock &amp;&amp; python -m pip install -e .
 
 <span class="c"># one call: exit 0 allow, 2 block, 1 error</span>
@@ -156,6 +268,7 @@
 <span class="c"># relay an MCP server, or read an audit log</span>
 <span class="p">$</span> interlock proxy -p policies/ops.toml -- python server.py
 <span class="p">$</span> interlock audit --log decisions.jsonl</pre>
+        </div>
 
         <div class="bench__notes">
           <h3>What it is not</h3>

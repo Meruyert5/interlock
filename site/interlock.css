@@ -1,6 +1,6 @@
 /* ==========================================================================
    INTERLOCK — Open Mechanism
-   A pre-tool-call guardrail shown as a bright, cut-open pin tumbler.
+   A pre-tool-call guardrail shown as a bright, rendered pin tumbler.
    One ground: porcelain. One surface: celadon enamel. One signal: yellow.
 
    Type   Bricolage Grotesque (display + text) · DM Mono (code + data)
@@ -33,6 +33,7 @@
 :root {
   --ground: #f1f2ee;
   --surface: #dfe9e3;
+  --surface-hi: #d7e7de;
   --ink: #152229;
   --ink-2: #33444a;
   --muted: #56656b;
@@ -160,6 +161,13 @@ code {
   overflow-wrap: anywhere;
 }
 
+mark {
+  padding: 1px 2px;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
 /* ---------------------------------------------------------------- header */
 
 .top__inner {
@@ -254,12 +262,23 @@ code {
 /* ---------------------------------------------------------------- hero */
 
 .hero {
-  padding-top: clamp(26px, 4vw, 54px);
-  padding-bottom: clamp(48px, 7vw, 100px);
+  padding-top: clamp(24px, 3.2vw, 46px);
+  padding-bottom: clamp(44px, 6vw, 86px);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(380px, 0.84fr);
+  gap: clamp(26px, 3.8vw, 54px);
+  align-items: center;
+}
+
+.hero__copy {
+  min-width: 0;
 }
 
 .hero__wordmark {
-  margin: 0;
+  margin: 0 0 clamp(14px, 1.8vw, 22px);
   color: var(--ink);
 }
 .hero__wordmark svg {
@@ -268,17 +287,9 @@ code {
   height: auto;
 }
 
-.hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(260px, 0.72fr);
-  gap: clamp(28px, 5vw, 76px);
-  align-items: end;
-  margin-top: clamp(20px, 3vw, 38px);
-}
-
 .hero__result {
-  margin: 0 0 20px;
-  font-size: clamp(2.15rem, 4.4vw, 4.05rem);
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 3.55vw, 3.25rem);
   font-weight: 650;
   letter-spacing: -0.035em;
   line-height: 1;
@@ -290,30 +301,36 @@ code {
 }
 
 .hero__lede {
-  max-width: 54ch;
-  margin: 0 0 28px;
+  max-width: 46ch;
+  margin: 0 0 26px;
   color: var(--ink-2);
-  font-size: clamp(1.04rem, 1.3vw, 1.2rem);
+  font-size: clamp(1.02rem, 1.26vw, 1.16rem);
   line-height: 1.55;
   text-wrap: pretty;
 }
 
-.hero__actions {
+.hero__foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 22px;
+  gap: 14px 28px;
 }
 
 .hero__figure {
-  padding-bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
 }
 .figure__num {
-  margin: 0;
-  font-size: clamp(3.4rem, 6.4vw, 6.2rem);
+  flex: none;
+  font-size: clamp(2.25rem, 3.2vw, 2.9rem);
   font-weight: 700;
   letter-spacing: -0.055em;
-  line-height: 0.86;
+  line-height: 0.85;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -323,18 +340,35 @@ code {
   font-weight: 600;
   letter-spacing: -0.03em;
 }
-.figure__cap {
-  margin: 14px 0 6px;
-  font-size: clamp(1rem, 1.35vw, 1.16rem);
-  font-weight: 600;
-  line-height: 1.3;
-}
-.figure__sub {
-  margin: 0;
+.figure__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
   color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.45;
+  font-size: 0.8rem;
+  line-height: 1.35;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.figure__text b {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.hero__plate {
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+  justify-self: end;
+}
+.hero__plate svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 20px rgba(21, 34, 41, 0.15));
 }
 
 /* ---------------------------------------------------------------- section heads */
@@ -378,7 +412,7 @@ code {
 
 .theatre {
   display: grid;
-  grid-template-columns: minmax(0, 1.72fr) minmax(300px, 0.78fr);
+  grid-template-columns: minmax(0, 1.68fr) minmax(308px, 0.82fr);
   grid-template-areas:
     "rack rack"
     "stage readout";
@@ -386,13 +420,14 @@ code {
   align-items: start;
 }
 
-/* the rack: ink rail, seven keys, the chosen one lit yellow */
+/* the rack: ink rail, seven rendered keys, the chosen one lit yellow */
 
 .rack {
   grid-area: rack;
   padding: 10px;
   border-radius: 22px;
   background: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(243, 241, 231, 0.16);
 }
 .rack__list {
   display: grid;
@@ -403,7 +438,9 @@ code {
 .key {
   --k-fill: #eccb6f;
   --k-stroke: #0c161b;
-  --k-hole: var(--ink);
+  --k-hole: #0f191e;
+  --k-shine: rgba(255, 255, 255, 0.55);
+  --k-groove: rgba(12, 22, 27, 0.28);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -424,6 +461,8 @@ code {
   --k-fill: var(--ink);
   --k-stroke: var(--ink);
   --k-hole: var(--yellow);
+  --k-shine: rgba(255, 201, 60, 0.55);
+  --k-groove: rgba(255, 201, 60, 0.45);
   background: var(--yellow);
   color: var(--ink);
 }
@@ -440,24 +479,37 @@ code {
 
 .key__art {
   display: block;
-  width: min(100%, 108px);
+  width: min(100%, 118px);
   height: auto;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   transition: transform 0.18s var(--ease);
 }
 .key:hover .key__art {
   transform: translateY(-2px);
 }
-.key__art .k-fill {
+.key__art .k-blade,
+.key__art .k-bow {
   fill: var(--k-fill);
   stroke: var(--k-stroke);
-  stroke-width: 2.4;
+  stroke-width: 2.6;
   stroke-linejoin: round;
 }
 .key__art .k-hole {
   fill: var(--k-hole);
   stroke: var(--k-stroke);
-  stroke-width: 2.2;
+  stroke-width: 2.4;
+}
+.key__art .k-shine {
+  fill: none;
+  stroke: var(--k-shine);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.key__art .k-groove {
+  fill: none;
+  stroke: var(--k-groove);
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }
 .key__no {
   font-size: 0.95rem;
@@ -477,14 +529,15 @@ code {
   white-space: nowrap;
 }
 
-/* the stage: celadon enamel, the cutaway drawing */
+/* the stage: celadon enamel, the rendered cutaway drawing */
 
 .stage {
   grid-area: stage;
   min-width: 0;
-  padding: 14px 18px 6px;
-  border-radius: 26px;
-  background: var(--surface);
+  padding: 12px 14px 2px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, var(--surface-hi), var(--surface));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 .stage__bar {
   display: flex;
@@ -492,7 +545,7 @@ code {
   justify-content: space-between;
   align-items: baseline;
   gap: 4px 12px;
-  padding: 2px 4px 4px;
+  padding: 5px 10px 2px;
 }
 .stage__key {
   font-size: 1.02rem;
@@ -513,116 +566,259 @@ code {
   overflow: hidden;
 }
 
-/* cutaway parts */
+/* cutaway: rendered parts */
 
-.lk-housing {
-  fill: #c7dad2;
+.lk-engrave {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  fill: var(--ink);
+  opacity: 0.5;
+}
+.lk-screw {
+  fill: url(#lkSteel);
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.lk-screw-slot {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.lk-opening {
+  fill: #0f181d;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.lk-plug {
+  fill: url(#lkBrass);
+  stroke: var(--ink);
+  stroke-width: 4.2;
+}
+.lk-shine-line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4.2;
+  stroke-opacity: 0.5;
+  stroke-linecap: round;
+}
+.lk-core {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-opacity: 0.18;
+  stroke-linecap: round;
+}
+.lk-cap {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-opacity: 0.16;
+}
+.lk-slot {
+  fill: #0f181d;
+}
+.lk-shear {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-dasharray: 8 7;
+  opacity: 0.62;
+}
+.lk-guide {
+  fill: #f2f6f3;
+  fill-opacity: 0.5;
+  stroke: var(--ink);
+  stroke-opacity: 0.3;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+.lk-bolt {
+  fill: url(#lkSteel);
   stroke: var(--ink);
   stroke-width: 4;
 }
-.lk-chamber {
-  fill: #f8f5ea;
-  stroke: var(--ink);
-  stroke-width: 2.6;
+.lk-bolt--open {
+  transform: translateX(24px);
 }
-.lk-chamber--ghost {
-  fill: #e9f0ea;
-  stroke-dasharray: 5 5;
-}
-.lk-spring {
+.lk-bolt-line {
   fill: none;
   stroke: var(--ink);
+  stroke-width: 2.2;
+  opacity: 0.28;
+}
+.lk-socket {
+  fill: #2f4049;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+.lk-socket-in {
+  fill: #93a9b4;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.lk-key-bow,
+.lk-key-blade {
+  fill: url(#lkKey);
+  stroke: var(--ink);
+  stroke-width: 4.4;
+}
+.lk-key-blade {
+  stroke-linejoin: round;
+}
+.lk-key-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  opacity: 0.22;
+}
+.lk-key-crescent {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.55;
+  stroke-width: 4.6;
+  stroke-linecap: round;
+}
+.lk-key-hole {
+  fill: #cfe1d9;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.lk-key-hole-edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.24;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.lk-key-hole-light {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.55;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.lk-key-groove {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  opacity: 0.2;
+  stroke-linecap: round;
+}
+.lk-key-groove-hi {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.lk-key-ridge {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.55;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.lk-bushing {
+  fill: url(#lkSteel);
+  stroke: var(--ink);
   stroke-width: 2.6;
+}
+.lk-bore {
+  fill: url(#lkBore);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.lk-bushing--ghost {
+  fill: #eef2ee;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+.lk-bore--ghost {
+  fill: #edf2ee;
+  stroke-dasharray: 5 5;
+  opacity: 0.7;
+}
+.lk-wire-out {
+  fill: none;
+  stroke: #152229;
+  stroke-width: 5.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lk-wire-in {
+  fill: none;
+  stroke: #e4edf0;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lk-wire-hi {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1;
+  stroke-opacity: 0.75;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .lk-driver {
   fill: url(#lkSteel);
   stroke: var(--ink);
-  stroke-width: 2.6;
+  stroke-width: 3;
 }
 .lk-keypin {
   fill: url(#lkBone);
   stroke: var(--ink);
-  stroke-width: 2.6;
+  stroke-width: 3;
 }
-.lk-ghost .lk-spring {
-  stroke-dasharray: 3 4;
-  opacity: 0.5;
+.lk-hi {
+  fill: #fff;
+  opacity: 0.62;
+}
+.lk-hi--warm {
+  fill: #fff;
+  opacity: 0.75;
+}
+.lk-groove {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  opacity: 0.18;
+}
+
+.lk-ghost .lk-wire-out,
+.lk-ghost .lk-wire-in,
+.lk-ghost .lk-wire-hi {
+  opacity: 0.38;
 }
 .lk-ghost .lk-driver,
 .lk-ghost .lk-keypin {
+  opacity: 0.42;
   stroke-dasharray: 5 4;
-  opacity: 0.45;
 }
-.lk-plug {
-  fill: url(#lkBrass);
-  stroke: var(--ink);
-  stroke-width: 4;
-}
-.lk-slot {
-  fill: var(--ink);
-}
-.lk-shear {
-  stroke: var(--ink);
-  stroke-width: 2;
-  stroke-dasharray: 7 7;
-  opacity: 0.55;
-}
-.lk-bolt {
-  fill: url(#lkSteel);
-  stroke: var(--ink);
-  stroke-width: 3.4;
-}
-.lk-bolt--open {
-  transform: translateX(28px);
-}
-.lk-bolt-line {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2.4;
-  opacity: 0.34;
-}
-.lk-emptybox {
-  fill: #eef3ef;
-  fill-opacity: 0.7;
-  stroke: var(--ink);
-  stroke-opacity: 0.35;
-  stroke-width: 2.5;
-  stroke-dasharray: 6 6;
-}
-.lk-key-bow,
-.lk-key-blade {
-  fill: url(#lkKey);
-  stroke: var(--ink);
-  stroke-width: 4;
-}
-.lk-key-blade {
-  stroke-linejoin: round;
-}
-.lk-key-hole {
-  fill: var(--surface);
-  stroke: var(--ink);
-  stroke-width: 3.6;
-}
-.lk-key-groove {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2;
-  opacity: 0.2;
+.lk-ghost .lk-hi,
+.lk-ghost .lk-groove {
+  opacity: 0.25;
 }
 
 .lk-stack.is-binding .lk-driver,
 .lk-stack.is-binding .lk-keypin {
   fill: #e1563c;
 }
-.lk-stack.is-binding .lk-spring {
+.lk-stack.is-binding .lk-wire-out {
   stroke: #a82d18;
+}
+.lk-stack.is-binding .lk-wire-in {
+  stroke: #f6b6a8;
+}
+.lk-stack.is-binding .lk-wire-hi {
+  stroke: #ffd9cf;
 }
 
 .lk-label {
   font-family: var(--body);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
   fill: var(--ink);
 }
@@ -639,30 +835,47 @@ code {
 }
 .lk-part {
   font-family: var(--body);
-  font-size: 15.5px;
-  font-weight: 500;
+  font-size: 17px;
+  font-weight: 600;
   fill: var(--ink);
-  opacity: 0.86;
+  paint-order: stroke;
+  stroke: #edf3ef;
+  stroke-width: 5px;
+  stroke-linejoin: round;
 }
 .lk-note {
   font-family: var(--body);
-  font-size: 15.5px;
+  font-size: 17px;
   font-weight: 600;
   fill: var(--ink);
+}
+.lk-note--halo {
+  paint-order: stroke;
+  stroke: #edf3ef;
+  stroke-width: 5px;
+  stroke-linejoin: round;
 }
 .lk-note--muted {
   fill: var(--muted);
   font-weight: 500;
 }
+.lk-emptybox {
+  fill: #f7faf8;
+  fill-opacity: 0.85;
+  stroke: var(--ink);
+  stroke-opacity: 0.35;
+  stroke-width: 2.4;
+  stroke-dasharray: 6 6;
+}
 .lk-empty {
   font-family: var(--body);
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 650;
   fill: var(--ink);
 }
 .lk-empty-sub {
   font-family: var(--body);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   fill: var(--muted);
 }
@@ -670,10 +883,22 @@ code {
   fill: none;
   stroke: var(--ink);
   stroke-width: 1.6;
-  opacity: 0.42;
+  opacity: 0.5;
 }
 .lk-leader--dash {
   stroke-dasharray: 2 5;
+}
+.lk-ring {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.lk-fig {
+  font-family: var(--body);
+  font-size: 14.5px;
+  font-weight: 600;
+  fill: var(--ink);
+  opacity: 0.58;
 }
 
 /* the readout: verdict, facts, pins */
@@ -920,19 +1145,29 @@ code {
 
 .chart__row {
   display: grid;
-  grid-template-columns: 142px minmax(0, 1fr);
-  gap: 8px 20px;
-  align-items: baseline;
-  padding: 11px 0;
+  grid-template-columns: 132px 46px minmax(0, 1fr);
+  grid-template-areas: "tool glyph pins";
+  gap: 4px 14px;
+  align-items: center;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 .chart__tool {
+  grid-area: tool;
   font-size: 1rem;
   font-weight: 650;
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
+.pin-glyph {
+  grid-area: glyph;
+  display: block;
+  height: 26px;
+  width: auto;
+  justify-self: start;
+}
 .chart__pins {
+  grid-area: pins;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 22px;
@@ -1019,12 +1254,32 @@ code {
   align-items: start;
 }
 
+.terminal {
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--ink);
+  box-shadow: 0 14px 26px rgba(21, 34, 41, 0.16);
+}
+.terminal__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 22px;
+  border-bottom: 1px solid rgba(243, 241, 231, 0.14);
+  color: var(--on-ink-muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+.terminal__bar span:first-child {
+  color: var(--on-ink);
+  font-weight: 500;
+}
 .cmd {
   margin: 0;
-  padding: 20px 22px;
+  padding: 18px 22px 20px;
   overflow: auto;
-  border-radius: 20px;
-  background: var(--ink);
+  background: transparent;
   color: var(--on-ink);
   font-family: var(--mono);
   font-size: 0.79rem;
@@ -1033,7 +1288,8 @@ code {
   tab-size: 2;
 }
 .cmd:focus-visible {
-  outline-color: var(--yellow);
+  outline: 2.5px solid var(--yellow);
+  outline-offset: -4px;
 }
 .cmd .p {
   color: var(--yellow);
@@ -1119,20 +1375,20 @@ code {
 
 @media (prefers-reduced-motion: no-preference) {
   .stage:not(.is-static) .lk-key {
-    animation: lk-in 0.46s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    animation: lk-in 0.5s cubic-bezier(0.2, 0.75, 0.25, 1) both;
   }
   .stage:not(.is-static) .lk-stack {
-    animation: lk-drop 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+    animation: lk-drop 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) both;
     animation-delay: calc(0.2s + var(--i) * 0.05s);
   }
   .stage:not(.is-static) .lk-stack.is-binding {
     animation:
-      lk-drop 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) both,
-      lk-jolt 0.34s ease-in-out 0.62s;
-    animation-delay: calc(0.2s + var(--i) * 0.05s), 0.62s;
+      lk-drop 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) both,
+      lk-jolt 0.34s ease-in-out 0.64s;
+    animation-delay: calc(0.2s + var(--i) * 0.05s), 0.64s;
   }
   .stage:not(.is-static) .lk-bolt--open {
-    animation: lk-bolt 0.36s cubic-bezier(0.2, 0.8, 0.25, 1) 0.44s both;
+    animation: lk-bolt 0.38s cubic-bezier(0.2, 0.8, 0.25, 1) 0.46s both;
   }
   .readout__verdict {
     animation: verdict-in 0.22s ease-out both;
@@ -1140,11 +1396,14 @@ code {
   .key__art {
     transition: transform 0.18s var(--ease);
   }
+  .hero__plate svg {
+    animation: plate-in 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
 }
 
 @keyframes lk-in {
   from {
-    transform: translateX(-300px);
+    transform: translateX(-290px);
   }
   to {
     transform: translateX(0);
@@ -1165,7 +1424,7 @@ code {
     transform: translateX(0);
   }
   to {
-    transform: translateX(28px);
+    transform: translateX(24px);
   }
 }
 @keyframes lk-jolt {
@@ -1191,6 +1450,16 @@ code {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -1225,26 +1494,21 @@ code {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1060px) {
   .hero__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
+    gap: 30px;
   }
-  .hero__figure {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 16px;
+  .hero__plate {
+    max-width: 520px;
+    justify-self: center;
   }
-  .figure__num {
-    flex: none;
+  .hero__lede {
+    max-width: 56ch;
   }
-  .figure__cap {
-    margin: 0;
-  }
-  .figure__sub {
-    flex: 1 1 100%;
-  }
+}
+
+@media (max-width: 960px) {
   .sec-head--split {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
@@ -1273,26 +1537,34 @@ code {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .stage {
-    padding: 12px 10px 4px;
-    border-radius: 20px;
+    padding: 10px 8px 0;
+    border-radius: 22px;
   }
   .stage__bar {
-    padding: 2px 8px 6px;
+    padding: 4px 10px 2px;
   }
   .readout {
     grid-template-columns: minmax(0, 1fr);
   }
   .chart__row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "tool glyph"
+      "pins pins";
+    gap: 4px 12px;
   }
   .chart__pins {
     gap: 2px 18px;
   }
+  .terminal {
+    border-radius: 18px;
+  }
+  .terminal__bar {
+    padding: 10px 16px;
+  }
   .cmd {
-    padding: 16px 16px;
+    padding: 16px;
     font-size: 0.74rem;
-    border-radius: 16px;
   }
   .details pre {
     font-size: 0.72rem;
@@ -1302,7 +1574,10 @@ code {
   .lk-note,
   .lk-empty,
   .lk-empty-sub,
-  .lk-leader {
+  .lk-leader,
+  .lk-ring,
+  .lk-engrave,
+  .lk-fig {
     display: none;
   }
   .footer p {
@@ -1314,6 +1589,9 @@ code {
   .hero__result {
     font-size: clamp(1.75rem, 7.6vw, 2.4rem);
   }
+  .hero__figure {
+    gap: 10px;
+  }
   .key {
     padding: 8px 4px 8px;
   }
@@ -1324,11 +1602,10 @@ code {
     font-size: 0.64rem;
   }
   .key__art {
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   .pin {
-    grid-template-columns: 20px minmax(0, 1fr) auto;
-    gap: 2px 6px;
+    gap: 2px 8px;
   }
   .fact {
     grid-template-columns: 56px minmax(0, 1fr);

@@ -53,12 +53,17 @@ with `taste-skill + animate + theme-factory + playwright-mcp` — agrees.
 - `type.mjs wordmark` drew `Interlock` from Bricolage Grotesque (weight 700,
   optical size 96) as outlines, joining the `lo`. The page loads Bricolage
   Grotesque (display + text) and DM Mono (code only).
-- Its "Finish" rules removed things the previous version had: numbered sections,
+- Its `craft.md` rules for drawn objects drove the finish of both figures: one
+  light from the upper left, three-tone gradients 8–14 lightness points apart,
+  hard metal bands, highlight and core lines, tight shadows, detail at three
+  scales, and leaders ending in a ring on the part.
+- Its "Finish" rules removed things earlier versions had: numbered sections,
   uppercase monospace tags, eyebrows, stamps, badges, soft glows, dark sections
   and card surfaces.
 - `look.mjs` (1440 / 390 / 1024 / 768 / 320 px, plus 32 px reflow test) reported
-  three layout findings on the first pass — decorative indices in the pin list,
-  a 3-line phone headline and one 320 px reflow overflow — all fixed; see QA.
+  layout findings on both passes — decorative indices in the pin list, a 3-line
+  phone headline, 320 px reflow overflows in the chart and the hero result
+  figure — all fixed; see QA.
 
 ## 2. Direction — Open Mechanism
 
@@ -67,33 +72,50 @@ policy is the lock, and the verdict is the engine's own.*
 
 **Three moves that prove it**
 
-1. **The name is the picture.** The hero is the drawn wordmark across the whole
-   column, the claim in two tones (*Every call checked.* / *Every block
-   explained.*) and the corpus result as a figure. No illustration competes with
-   the type.
-2. **The cutaway is the whole product.** A celadon-enamel instrument holds a
-   brass plug, steel driver pins, bone key pins, zig-zag springs and a yellow
-   key whose bitting is cut from the selected case's real checks. Pass pins sit
-   on the shear line; a binding pin lifts above it and turns red; skipped or
-   unreached checks stay dashed; an unlisted tool shows an empty housing ("no
-   pin stack"). Seven keys lie on an ink rack; the chosen one inverts to ink on
-   yellow. Part names and check ids are labelled with leaders on desktop and
-   hidden on phones, where the readout list carries the same facts.
-3. **The paperwork is plain.** The rule book is editorial text plus a ruled
-   pinning table and the real TOML excerpt; the bench is an ink terminal block
-   and three limits. No stamps, no cards, no dashboard chrome.
+1. **The name and the plate.** The hero is a two-column composition. Left: the
+   drawn `Interlock` wordmark, the claim in two tones (*Every call checked.* /
+   *Every block explained.*), one paragraph, the CTA and the corpus result
+   (`153/153`). Right: **Fig. 00 — pin stack, exploded**, a celadon enamel plate
+   with dot grid, registration crosses and caption. On it: a hatched bible cap
+   with two screws and a bore, a coiled wire spring, a steel driver pin, the
+   dashed shear line, a brass key pin, and the yellow key with bitting, milled
+   groove, crescent highlight and shadow. Every part follows the craft rules:
+   one light from the upper left, a three-tone gradient, a highlight stripe,
+   chamfer and groove lines, a tight shadow, and leaders ending in rings.
+2. **The cutaway is the whole product (Fig. 01).** The same material system,
+   rendered in SVG: enamel shell with a rim highlight, four machined screws
+   and an engraved `PIN TUMBLER` nameplate; hatched cut face; brass plug with
+   hard tone bands, specular line, core shadow and end caps; bored chambers
+   with steel bushings and side-shaded bores; three-pass coiled springs; steel
+   drivers and brass-ivory key pins with highlight stripes; a yellow key with
+   shadow, milled groove, ridge highlights and bow; a machined steel bolt with
+   a hex socket sliding in a dashed guide. Pass pins sit on the shear line; a
+   binding pin lifts and turns red; skipped or unreached checks are drawn
+   dashed at rest; an unlisted tool shows an empty hatched housing ("no pin
+   stack"). Seven rendered keys lie on the ink rack; the chosen one inverts to
+   ink on yellow. Part names and check ids use ringed leaders on desktop and
+   hide on phones, where the readout list carries the same facts.
+3. **The paperwork stays plain, but finished.** The rule book is editorial text
+   beside a ruled pinning chart that carries a small pin-stack glyph per tool
+   (one column per check, optional dashed), the canonical cut with `%2e%2e`
+   highlighted, and the real TOML excerpt. The bench is a titled terminal
+   (`Quickstart / bash`) and three limits. No stamps, no cards, no dashboard
+   chrome.
 
-**What was deliberately cut** — the whole hero illustration separate from the
-demo, stamped tickets, numbered sections and eyebrows, uppercase mono labels,
-two dark sections, the stat strip, the separate pin-caption cards and the
-duplicated verdict heading. The page is 3014 px tall at 1440 px (was 3751 px)
-and has one interactive instead of a multi-part tour.
+**What was deliberately cut** — stamped tickets, numbered sections and
+eyebrows, uppercase mono labels, two dark sections, the stat strip, the
+separate pin-caption cards and the duplicated verdict heading. The page is
+2999 px tall at 1440 px (the first rebuild was 3751 px) and has one interactive
+instead of a multi-part tour. The first pass of this direction was rejected as
+too plain: the figures read as wireframes, so the hero plate, materials,
+shadows, leaders, glyph column and terminal header were added rather than
+adding more sections or controls.
 
 **Anti-references:** dark, rail-based, mono-labelled dashboards with glow
-accents (generic to the security-tool genre), and the previous manila-paper +
-ink + stamp look. `look.mjs`'s "fewer than eight sections" note is a
-marketing-page heuristic and is intentionally not followed: fewer sections is
-the brief.
+accents (generic to the security-tool genre), the previous manila-paper + ink +
+stamp look, and flat diagram primitives with no light or material. `look.mjs`'s
+"fewer than eight sections" note is a marketing-page heuristic and is
+intentionally not followed: fewer sections is the brief.
 
 ## 3. Tokens
 
@@ -107,33 +129,40 @@ the brief.
 | `--red` | `#b53018` | blocked verdict, binding pin, deny markers |
 | `--green` | `#1b6845` | allowed verdict, passed pin |
 | `--on-ink` | `#f3f1e7` | type on ink |
-| Brass / steel / bone / key | `#f7d88e → #b77b27` / `#eef4f6 → #758f9c` / `#fffbf0 → #dfcda6` / `#ffe17b → #e9ad1f` | cutaway gradients with a hard band at 36–45 % (metal) |
+| Brass | `#fae2a4 → #efc260 → #dda33e → #c0862c → #a46e1f` | plug, key pins; hard band at 34–37 % |
+| Steel | `#f4f8f9 → #cfdde3 → #a9bec9 → #718c9a` | drivers, bolt, bushings, screws; hard band at 38–42 % |
+| Key | `#ffec9a → #ffd557 → #ffc93c → #d9a018` | blade, bow, active rack key |
+| Bone | `#fffbf0 → #f6e8c8 → #dcc495` | key pins |
+| Enamel | `#dfede6 → #cfe2d9 → #b7d2c8` | shell, hero plate |
 | Type | Bricolage Grotesque 200–800 · DM Mono 400/500 | display + text · code, calls, terminal |
-| Scale | hero wordmark fills the 1320 px column; H2 `clamp(2.05rem, 4vw, 3.4rem)`; body 17 px; mono 12–13 px | one big gesture, quiet support |
-| Radius | 26 px stage, 22 px rack, 16 px details, 12 px button, 10 px tags | soft enamel forms, no pill-shaped everything |
-| Motion | key slide 460 ms · pin settle 280 ms (+50 ms stagger) · bolt 360 ms · bind jolt 340 ms · verdict 220 ms | skipped under `prefers-reduced-motion`; initial render is static |
+| Scale | hero wordmark fills the left column (≈ 690 px at 1440); hero plate 560 px max; H2 `clamp(2.05rem, 4vw, 3.4rem)`; body 17 px; SVG labels 17–20 px | one big gesture, legible figures |
+| Radius | 38 px hero plate, 28 px stage, 22 px rack/terminal, 16 px details, 12 px button | soft enamel forms, no pill-shaped everything |
+| Motion | plate entrance 700 ms · key slide 500 ms · pin settle 300 ms (+50 ms stagger) · bolt 380 ms · bind jolt 340 ms · verdict 220 ms | skipped under `prefers-reduced-motion`; initial render is static |
 
 All fonts are self-hosted woff2 with OFL licences in `site/assets/fonts/`.
+Both figures are inline/generated SVG — no raster art, no generated images.
 
 ## 4. Decision log
 
 | Choice | Decision | Trade-off |
 | --- | --- | --- |
-| Opening | Drawn wordmark as `h1` + two-tone claim + one figure (`153/153`). | The demo sits below the first screen instead of beside the headline; the hero stays quiet and the name dominates. |
-| Illustration | Side-cutaway in SVG, flat celadon/brass/steel/bone/yellow with one light from the upper left and hard tone bands. | A side cutaway cannot show plug rotation; "turn" is shown by pins on the shear line, the bolt sliding out and the verdict. |
-| Pins | One stack per check; pass top = shear line; fail lifted 18 units; ghosts drawn dashed at rest position; no stack for default-deny. | Physics is stylised and labelled; the readout always states the real check result. |
-| Mobile diagram | SVG callouts hidden below 760 px; readout carries ids, kinds, states and reasons. | Mobile loses part names on the picture; the diagram stays clean and the facts stay available. |
-| Colour | Yellow is reserved for keys, the active key and the single CTA; red/green only for state. | No large brand-colour field; the page gets its colour from the illustration and the ink rack. |
+| Opening | Left column: drawn wordmark, two-tone claim, one paragraph, CTA, result. Right: the exploded pin-stack plate (Fig. 00). | The plate is a second view (exploded, at rest) rather than the live lock; it explains the parts, and the next section makes them move. |
+| Figures | Two views of one system: exploded hero plate + side cutaway. Every part gets 2–4 tones, a highlight, groove/chamfer lines, a soft shadow and a ringed leader. | More SVG markup and CSS (≈ 25 KB CSS, 17 KB JS) and two blur filters; still zero raster assets and fast paint. |
+| Illustration | Side cutaway in SVG; flat celadon / brass / steel / bone / yellow with one light from the upper left and hard metal bands. | A side cutaway cannot show plug rotation; "turn" is shown by pins on the shear line, the bolt sliding out and the verdict. |
+| Pins | One stack per check; pass top = shear line; fail lifted 18 units; ghosts dashed at rest; no stack for default-deny. | Physics is stylised and labelled; the readout always states the real check result. |
+| Mobile diagram | SVG callouts and caption hidden below 760 px; the readout carries ids, kinds, states and reasons; the hero plate keeps its labels. | Mobile loses part names on the cutaway; the diagram stays clean and the facts stay available. |
+| Rule book | A tiny pin-stack glyph beside every tool; `%2e%2e` highlighted in the cut example; real TOML kept in `<details>`. | Adds a small inline SVG per row; makes pin counts visible at a glance. |
+| Colour | Yellow is reserved for keys, the active key and the single CTA; red/green only for state. | No large brand-colour field; colour comes from the rendered figures and the ink rack. |
 | Section heads | Two split heads (cylinder, bench) and one stacked head (rule book). | Slight rhythm change avoids three identical splits. |
 
 ## 5. QA checklist — tested 2026-12-23
 
 - [x] All 42 carousel names mapped to an installed skill or noted as MCP-only; evaluation logged above.
-- [x] Direction carried through all sections; no unrelated projects, benchmarks or links on the page or in repo docs.
+- [x] Direction carried through all sections; figures are rendered plates, not wireframes; no unrelated projects, benchmarks or links on the page or in repo docs.
 - [x] Text contrast verified by Lighthouse accessibility (1) and token choices; state colours always carry a word as well as a colour.
 - [x] Responsive at 390, 768, 1024 and 1440 px: `scrollWidth == clientWidth`, no uncontained overflowing element; 320 px reflow checked at 32 px root type.
 - [x] Keyboard/focus: real `<button>` keys with `aria-pressed`, visible focus rings, native `<details>`, skip link, concise `role="status"` announcement on key change.
-- [x] `prefers-reduced-motion: reduce`: key slide, pin settle, bolt slide, jolt and verdict fade do not run; the final state renders immediately.
+- [x] `prefers-reduced-motion: reduce`: plate entrance, key slide, pin settle, bolt slide, jolt and verdict fade do not run; the final state renders immediately.
 - [x] No lorem, no placeholder brands, no invented figures: counts and verdicts come from `site/data.js`, built by `scripts/build_site.py`.
 - [x] Lighthouse 13.8.0 (Chrome headless): accessibility 1, best-practices 1, SEO 1; no failed audits.
 - [x] taste-skill `look.mjs` (5 viewports + strip + reflow): no layout findings; only the "fewer than eight sections" depth note remains, by design.
@@ -142,10 +171,10 @@ All fonts are self-hosted woff2 with OFL licences in `site/assets/fonts/`.
 
 | Check | Result |
 | --- | --- |
-| Keys clicked in Chrome | K-01 allow (`Allowed`, pin `read-scope` pass, bolt out); K-02 `http_get` blocked (`get-url`, cut `%2e%2e` → `/admin`, allowed patterns listed); K-03 deny beats allow (`read-scope`, `/workspace/secrets/api.txt`); K-04 allow with `to-domain` pass, `subject-filter` pass, `attachments-scope` skipped; K-05 blocked (`subject-filter` binds, `attachments-scope` not reached, 3-stack cutaway); K-06 host lookalike blocked (`remote-host`); K-07 unlisted tool (`default-deny`, no pin stack, empty housing). All match `Guard.authorize()`. |
+| Keys clicked in Chrome | K-01 allow (`Allowed`, `read-scope` pass, bolt out); K-02 `http_get` blocked (`get-url`, cut `%2e%2e` → `/admin`, allowed patterns listed); K-03 deny beats allow (`read-scope`, `/workspace/secrets/api.txt`); K-04 allow with `to-domain` pass, `subject-filter` pass, `attachments-scope` skipped; K-05 blocked (`subject-filter` binds red, `attachments-scope` not reached, 3 visible stacks); K-06 host lookalike blocked (`remote-host`); K-07 unlisted tool (`default-deny`, no pin stack, empty housing, uncut blade). All match `Guard.authorize()`. |
 | Console | 0 page errors |
-| Viewports | 390 / 768 / 1024 / 1440 px: all pass, no overflow; phone nav stays on one row; rack 4 columns on phones, 7 on tablet and desktop |
-| `look.mjs` | 1440 / 390 / 1024 / 768 / 320 px in 3.9 s; reviewed ordinal, mobile headline and 320 reflow findings fixed |
+| Viewports | 390 / 768 / 1024 / 1440 px: all pass, no overflow, doc heights 4580 / 4228 / 3066 / 2999 px; phone nav one row; rack 4 columns on phones, 7 on tablet and desktop; hero result stays two lines at 390 and 320 |
+| `look.mjs` | 1440 / 390 / 1024 / 768 / 320 px in 6.3 s; round-1 findings (pin indices, 3-line phone headline, 320 reflow) and the round-2 hero-figure 32 px reflow fixed |
 | `python -m pytest` | 174 passed |
 | `python scripts/build_site.py --check` | up to date |
 | `node --check site/interlock.js site/data.js` | syntax OK |

@@ -11,7 +11,7 @@
 [![Runtime deps 0](https://img.shields.io/badge/runtime%20deps-0-1f6feb)](pyproject.toml)
 [![Lighthouse 100](https://img.shields.io/badge/workbench%20Lighthouse-a11y%20%C2%B7%20bp%20%C2%B7%20seo%20100-2ea043)](https://meruyert5.github.io/interlock/)
 
-![Interlock workbench: the drawn Interlock wordmark above "Every call checked. Every block explained.", the corpus result 153/153 and a bright pin-tumbler cutaway](docs/assets/workbench-hero.png)
+![Interlock workbench hero: the drawn Interlock wordmark and "Every call checked. Every block explained.", the 153/153 result, and a celadon plate showing the pin stack exploded — bible cap, spring, driver pin, dashed shear line, key pin and the yellow key](docs/assets/workbench-hero.png)
 
 **[Open the live workbench →](https://meruyert5.github.io/interlock/)**
 
@@ -68,13 +68,14 @@ It runs in three places:
 
 ## The workbench
 
-![Interlock cylinder view: K-05 send_email blocked — subject-filter binds in red while the second pin turns red and the third stays dashed; the verdict reads Blocked with the rule, message, facts and pin stack](docs/assets/workbench-cylinder.png)
+![Interlock cylinder view: K-05 send_email blocked — the rendered pin-tumbler cutaway shows subject-filter binding in red while the third stack stays dashed; the readout lists the verdict, message, facts and pin stack](docs/assets/workbench-cylinder.png)
 
-The workbench is a single bright page with one idea carried top to bottom: an open mechanism. A tool call is a key; the policy is the lock. The hero is a drawn `Interlock` wordmark, the claim and the corpus result; the interactive is a cutaway pin tumbler; the rule book is a pinning chart; the manual is a terminal on ink.
+The workbench is a single bright page with one idea carried top to bottom: an open mechanism. A tool call is a key; the policy is the lock. The hero pairs the drawn `Interlock` wordmark, the claim and the corpus result with a rendered exploded pin-stack plate (Fig. 00). The interactive is a rendered cutaway pin tumbler (Fig. 01); the rule book is a pinning chart with a pin-stack glyph per tool; the manual is a titled terminal on ink.
 
-- **The cylinder** — seven real cases from the corpus sit on an ink key rack (`K-01` to `K-07`). Pick one and the cutaway draws its blade, slides it in and settles the pins. Pass pins sit exactly on the shear line; a binding pin lifts above it and turns red; an optional or unreached check stays dashes; an unlisted tool has no pin stack at all. The readout beside it is the engine's own: **Allowed** or **Blocked**, the message an agent receives, the rule, the cut (`%2e%2e` → `/admin`), the allowed patterns and the pin stack in order.
-- **The rule book** — three moves (cut the key, read the pins, turn or explain) beside a pinning chart generated from all eight tools and eleven checks and the actual `[tools.read_file]` policy block.
-- **The bench** — install and run commands, what it is not, and links back to this repository.
+- **The hero plate** — an exploded pin stack on celadon enamel: hatched bible cap with screws, coiled spring, steel driver pin, dashed shear line, brass key pin and the yellow key, each with highlights, hard metal tone bands and contact shadows, labelled with ringed leaders. It shows the parts; the next section makes them move.
+- **The cylinder** — seven rendered keys sit on an ink rack (`K-01` to `K-07`). Pick one and the cutaway draws its blade, slides it in and settles the pins inside steel bushings: the plug is banded brass with a milled keyway, springs are coiled wire, drivers are polished steel, key pins are warm brass-ivory. Pass pins sit exactly on the shear line; a binding pin lifts above it and turns red; an optional or unreached check stays dashed; an unlisted tool has no pin stack at all. The readout beside it is the engine's own: **Allowed** or **Blocked**, the message an agent receives, the rule, the cut (`%2e%2e` → `/admin`), the allowed patterns and the pin stack in order.
+- **The rule book** — three moves (cut the key, read the pins, turn or explain) beside a pinning chart generated from all eight tools and eleven checks, one small pin-stack glyph per tool, the canonical `%2e%2e` cut highlighted, and the actual `[tools.read_file]` policy block.
+- **The bench** — a titled terminal with install and run commands, what it is not, and links back to this repository.
 
 Every figure and verdict comes from `scripts/build_site.py` running the real engine over `policies/ops.toml` and `cases/` into `site/data.js`; CI runs `python scripts/build_site.py --check` and fails if the committed data is stale. Screenshots: [`docs/assets/`](docs/assets).
 
