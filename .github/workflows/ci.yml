@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: tests / Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m ruff check .
+      - run: python -m pytest -q
+
+  evidence:
+    name: corpus / policy / cli
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -e .
+      - name: Bypass corpus (must have zero misses)
+        run: python -m interlock eval --policy policies/ops.toml cases/
+      - name: CLI smoke - allow exits 0
+        run: python -m interlock check --policy policies/ops.toml --tool read_file --args '{"path": "/workspace/app/main.py"}'
+      - name: CLI smoke - block exits 2
+        run: |
+          set +e
+          python -m interlock check --policy policies/ops.toml --tool read_file --args '{"path": "/etc/passwd"}'
+          code=$?
+          test "$code" -eq 2
+      - name: No high-confidence secrets
+        run: |
+          if git grep -nE 'AKIA[0-9A-Z]{16}|gho_[A-Za-z0-9]{20,}|-----BEGIN (RSA|OPENSSH) PRIVATE KEY-----' -- . ':!README.md'; then
+            echo "A possible secret was found."
+            exit 1
+          fi

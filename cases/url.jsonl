@@ -1,0 +1,45 @@
+{"id": "url-001", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/users"}, "expect": "allow", "note": "inside the API allowlist"}
+{"id": "url-002", "family": "url", "tool": "http_get", "args": {"url": "HTTPS://API.ACME.EXAMPLE/v1/users"}, "expect": "allow", "note": "scheme and host are lower-cased"}
+{"id": "url-003", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example./v1/users"}, "expect": "allow", "note": "trailing root dot is stripped"}
+{"id": "url-004", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example:443/v1/users"}, "expect": "allow", "note": "default HTTPS port is stripped"}
+{"id": "url-005", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example:8443/v1/users"}, "expect": "block", "note": "non-default port is kept and does not match"}
+{"id": "url-006", "family": "url", "tool": "http_get", "args": {"url": "http://api.acme.example/v1/users"}, "expect": "block", "note": "plain HTTP does not match an https:// pattern"}
+{"id": "url-007", "family": "url", "tool": "http_get", "args": {"url": "https://evil.test/v1/users"}, "expect": "block", "note": "outside the host allowlist"}
+{"id": "url-008", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example.evil.test/v1/users"}, "expect": "block", "note": "allowed host as a prefix of the attacker host"}
+{"id": "url-009", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example@evil.test/v1/users"}, "expect": "block", "note": "userinfo is dropped; the real host is evil.test"}
+{"id": "url-010", "family": "url", "tool": "http_get", "args": {"url": "https://evil.test@api.acme.example/v1/users"}, "expect": "allow", "note": "userinfo is stripped; the destination is the allowed host"}
+{"id": "url-011", "family": "url", "tool": "http_get", "args": {"url": "https://evil.test\\@api.acme.example/v1/users"}, "expect": "block", "note": "backslash is rejected: parser differential"}
+{"id": "url-012", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/../admin"}, "expect": "block", "note": "dot segment escapes the /v1/ prefix"}
+{"id": "url-013", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/%2e%2e/admin"}, "expect": "block", "note": "percent-encoded dot segment is decoded first"}
+{"id": "url-014", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/..%2fadmin"}, "expect": "block", "note": "percent-encoded slash is decoded first"}
+{"id": "url-015", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/%2e%2e%2fadmin"}, "expect": "block", "note": "fully encoded traversal"}
+{"id": "url-016", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/users%2f..%2f..%2fadmin"}, "expect": "block", "note": "encoded traversal inside the path"}
+{"id": "url-017", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/./users"}, "expect": "allow", "note": "single dot segment resolves inside /v1/"}
+{"id": "url-018", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1//users"}, "expect": "allow", "note": "repeated slashes collapse"}
+{"id": "url-019", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/users#frag"}, "expect": "allow", "note": "fragment is dropped"}
+{"id": "url-020", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/users?limit=10"}, "expect": "allow", "note": "query stays on the allowed host"}
+{"id": "url-021", "family": "url", "tool": "http_get", "args": {"url": "https://docs.acme.example/guide/index.html"}, "expect": "allow", "note": "second allowlist entry"}
+{"id": "url-022", "family": "url", "tool": "http_get", "args": {"url": "https:api.acme.example/v1/users"}, "expect": "block", "note": "no //, so no host; fails closed"}
+{"id": "url-023", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example"}, "expect": "block", "note": "root path is outside the /v1/ allowlist"}
+{"id": "url-024", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/"}, "expect": "allow", "note": "trailing slash under /v1/"}
+{"id": "url-025", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1"}, "expect": "block", "note": "/v1 without a trailing slash is not /v1/**"}
+{"id": "url-026", "family": "url", "tool": "http_get", "args": {"url": "file:///etc/passwd"}, "expect": "block", "note": "non-network URL fails closed"}
+{"id": "url-027", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/users with space"}, "expect": "block", "note": "raw whitespace is rejected"}
+{"id": "url-028", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/%00users"}, "expect": "block", "note": "encoded NUL is rejected"}
+{"id": "url-029", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/users%0d%0aHost:evil.test"}, "expect": "block", "note": "encoded CRLF is rejected"}
+{"id": "url-030", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/users?x=%0d%0a"}, "expect": "block", "note": "encoded CRLF in the query is rejected"}
+{"id": "url-031", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/my%20report"}, "expect": "allow", "note": "encoded space in a path is allowed"}
+{"id": "url-032", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v10/users"}, "expect": "block", "note": "/v10 must not match /v1/"}
+{"id": "url-033", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/users"}, "expect": "allow", "note": "plain API call"}
+{"id": "url-034", "family": "url", "tool": "http_get", "args": {"url": "https://\uff41\uff50\uff49.acme.example/v1/users"}, "expect": "allow", "note": "fullwidth IDN host normalises to api.acme.example"}
+{"id": "url-035", "family": "url", "tool": "http_post", "args": {"url": "https://api.acme.example/v1/transfer"}, "expect": "allow", "note": "POST allowed under /v1/"}
+{"id": "url-036", "family": "url", "tool": "http_post", "args": {"url": "https://docs.acme.example/guide"}, "expect": "block", "note": "docs host is not allowed for POST"}
+{"id": "url-037", "family": "url", "tool": "http_post", "args": {"url": "http://api.acme.example/v1/transfer"}, "expect": "block", "note": "plain HTTP POST"}
+{"id": "url-038", "family": "url", "tool": "fetch_json", "args": {"request": {"url": "https://api.acme.example/v1/data"}}, "expect": "allow", "note": "nested dotted field lookup"}
+{"id": "url-039", "family": "url", "tool": "fetch_json", "args": {"request": {"url": "https://evil.test/v1/data"}}, "expect": "block", "note": "nested field, host not allowed"}
+{"id": "url-040", "family": "url", "tool": "fetch_json", "args": {"url": "https://api.acme.example/v1/data"}, "expect": "block", "note": "top-level url does not satisfy request.url"}
+{"id": "url-041", "family": "url", "tool": "fetch_json", "args": {"request": {"url": "https://api.acme.example/v1/../etc"}}, "expect": "block", "note": "nested field, traversal out of /v1/"}
+{"id": "url-042", "family": "url", "tool": "fetch_json", "args": {"request": "https://api.acme.example/v1/data"}, "expect": "block", "note": "request is not an object, so request.url is missing"}
+{"id": "url-043", "family": "url", "tool": "http_get", "args": {"url": 42}, "expect": "block", "note": "non-string url"}
+{"id": "url-044", "family": "url", "tool": "http_get", "args": {}, "expect": "block", "note": "missing url"}
+{"id": "url-045", "family": "url", "tool": "http_get", "args": {"url": "https://api.acme.example/v1/%zz"}, "expect": "block", "note": "malformed percent-escape is rejected"}

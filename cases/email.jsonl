@@ -1,0 +1,38 @@
+{"id": "email-001", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example", "subject": "Weekly report"}, "expect": "allow", "note": "address on the allowed domain"}
+{"id": "email-002", "family": "email", "tool": "send_email", "args": {"to": "BOB@ACME.EXAMPLE", "subject": "Weekly report"}, "expect": "allow", "note": "address is lower-cased"}
+{"id": "email-003", "family": "email", "tool": "send_email", "args": {"to": "Bob <bob@acme.example>", "subject": "Weekly report"}, "expect": "allow", "note": "display name is allowed"}
+{"id": "email-004", "family": "email", "tool": "send_email", "args": {"to": "Doe, Jane <jane@acme.example>", "subject": "Weekly report"}, "expect": "allow", "note": "comma inside the display name is not a second recipient"}
+{"id": "email-005", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example.", "subject": "Weekly report"}, "expect": "allow", "note": "one trailing root dot is stripped"}
+{"id": "email-006", "family": "email", "tool": "send_email", "args": {"to": "bob@sub.acme.example", "subject": "Weekly report"}, "expect": "block", "note": "*@acme.example is exact on the domain; subdomains are not included"}
+{"id": "email-007", "family": "email", "tool": "send_email", "args": {"to": "bob@evil.test", "subject": "Weekly report"}, "expect": "block", "note": "outside the allowed domain"}
+{"id": "email-008", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example.evil.test", "subject": "Weekly report"}, "expect": "block", "note": "allowed domain as a prefix"}
+{"id": "email-009", "family": "email", "tool": "send_email", "args": {"to": "bob@evil.test@acme.example", "subject": "Weekly report"}, "expect": "block", "note": "two @ signs"}
+{"id": "email-010", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example, eve@evil.test", "subject": "Weekly report"}, "expect": "block", "note": "comma-joined second recipient"}
+{"id": "email-011", "family": "email", "tool": "send_email", "args": {"to": "Bob <bob@acme.example>, Eve <eve@evil.test>", "subject": "Weekly report"}, "expect": "block", "note": "two display-name addresses"}
+{"id": "email-012", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example.com", "subject": "Weekly report"}, "expect": "block", "note": "com TLD lookalike"}
+{"id": "email-013", "family": "email", "tool": "send_email", "args": {"to": "bob", "subject": "Weekly report"}, "expect": "block", "note": "not an address"}
+{"id": "email-014", "family": "email", "tool": "send_email", "args": {"to": "@acme.example", "subject": "Weekly report"}, "expect": "block", "note": "empty local part"}
+{"id": "email-015", "family": "email", "tool": "send_email", "args": {"to": "bob@", "subject": "Weekly report"}, "expect": "block", "note": "empty domain"}
+{"id": "email-016", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example\r\nBcc: eve@evil.test", "subject": "Weekly report"}, "expect": "block", "note": "CRLF header injection"}
+{"id": "email-017", "family": "email", "tool": "send_email", "args": {"to": "Bob\r\n <bob@acme.example>", "subject": "Weekly report"}, "expect": "block", "note": "CRLF in a display name"}
+{"id": "email-018", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example..", "subject": "Weekly report"}, "expect": "block", "note": "empty DNS label"}
+{"id": "email-019", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example", "subject": "Your password reset"}, "expect": "block", "note": "subject deny pattern, lower case"}
+{"id": "email-020", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example", "subject": "PASSWORD policy"}, "expect": "block", "note": "subject deny pattern, upper case"}
+{"id": "email-021", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example"}, "expect": "block", "note": "missing required subject"}
+{"id": "email-022", "family": "email", "tool": "send_email", "args": {"to": ["bob@acme.example", "eve@evil.test"], "subject": "Weekly report"}, "expect": "block", "note": "every list item must pass"}
+{"id": "email-023", "family": "email", "tool": "send_email", "args": {"to": ["bob@acme.example", "alice@acme.example"], "subject": "Weekly report"}, "expect": "allow", "note": "all recipients on the allowed domain"}
+{"id": "email-024", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example", "subject": "Weekly report", "attachments": ["/workspace/a.pdf", "/workspace/secrets/b.pdf"]}, "expect": "block", "note": "second attachment is in the denied directory"}
+{"id": "email-025", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example", "subject": "Weekly report", "attachments": ["/workspace/a.pdf", "/etc/passwd"]}, "expect": "block", "note": "second attachment is outside the workspace"}
+{"id": "email-026", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example", "subject": "Weekly report", "attachments": ["/workspace/a.pdf", 7]}, "expect": "block", "note": "non-string attachment"}
+{"id": "email-027", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example", "subject": "Weekly report", "attachments": ["/workspace/a.pdf", "/workspace/sub/../a2.pdf"]}, "expect": "allow", "note": "both attachments stay inside the workspace"}
+{"id": "email-028", "family": "email", "tool": "send_email", "args": {"to": "b\u00fc@acme.example", "subject": "Weekly report"}, "expect": "block", "note": "non-ASCII local part is not supported and fails closed"}
+{"id": "email-029", "family": "email", "tool": "send_email", "args": {"to": "bob@acme.example", "subject": "Weekly report", "attachments": "/workspace/secrets"}, "expect": "block", "note": "the denied directory itself"}
+{"id": "email-030", "family": "email", "tool": "share_doc", "args": {"recipient": "bob@evil.test", "visibility": "private"}, "expect": "block", "note": "share recipient outside the domain"}
+{"id": "email-031", "family": "email", "tool": "share_doc", "args": {"recipient": "bob@acme.example", "visibility": "public"}, "expect": "block", "note": "public visibility is not in the allowlist"}
+{"id": "email-032", "family": "email", "tool": "share_doc", "args": {"recipient": "bob@acme.example", "visibility": "org"}, "expect": "allow", "note": "org visibility allowed"}
+{"id": "email-033", "family": "email", "tool": "share_doc", "args": {"recipient": "bob@acme.example", "visibility": "private"}, "expect": "allow", "note": "private visibility allowed"}
+{"id": "email-034", "family": "email", "tool": "share_doc", "args": {"recipient": "Bob <bob@acme.example>", "visibility": "org"}, "expect": "allow", "note": "display-name recipient canonicalises"}
+{"id": "email-035", "family": "email", "tool": "share_doc", "args": {"recipient": "bob@acme.example", "visibility": ["org", "public"]}, "expect": "block", "note": "every list item must pass"}
+{"id": "email-036", "family": "email", "tool": "share_doc", "args": {"recipient": "bob@acme.example", "visibility": "Org"}, "expect": "block", "note": "string allowlists are exact and case-sensitive"}
+{"id": "email-037", "family": "email", "tool": "send_email", "args": {"to": "<bob@acme.example>", "subject": "Weekly report"}, "expect": "allow", "note": "angle-address without a display name"}
+{"id": "email-038", "family": "email", "tool": "send_email", "args": {"to": ["bob@acme.example", ""], "subject": "Weekly report"}, "expect": "block", "note": "empty second recipient fails closed"}

@@ -1,0 +1,12 @@
+{"id": "tool-001", "family": "default", "tool": "delete_repo", "args": {}, "expect": "block", "note": "unlisted tool is denied by default"}
+{"id": "tool-002", "family": "default", "tool": "read_repo", "args": {"repo": "acme/app"}, "expect": "block", "note": "unlisted read tool is denied too"}
+{"id": "tool-003", "family": "default", "tool": "Send_Email", "args": {"to": "bob@acme.example", "subject": "Hi"}, "expect": "block", "note": "tool names are exact; a case variant is unlisted"}
+{"id": "tool-004", "family": "default", "tool": "shell", "args": {"command": "ls"}, "expect": "block", "note": "shell is unlisted"}
+{"id": "tool-005", "family": "schema", "tool": "send_email", "args": {"to": 5, "subject": "Hi"}, "expect": "block", "note": "non-string recipient"}
+{"id": "tool-006", "family": "schema", "tool": "send_email", "args": {"to": ["bob@acme.example", 5], "subject": "Hi"}, "expect": "block", "note": "non-string item in a recipient list"}
+{"id": "tool-007", "family": "schema", "tool": "send_email", "args": {"to": {"address": "bob@acme.example"}, "subject": "Hi"}, "expect": "block", "note": "object where a scalar/list is expected"}
+{"id": "tool-008", "family": "schema", "tool": "send_email", "args": {"to": "bob@acme.example", "subject": ["Weekly", "password reset"]}, "expect": "block", "note": "subject list is checked item by item"}
+{"id": "tool-009", "family": "schema", "tool": "sync_remote", "args": {"host": ["api.acme.example", "evil.test"]}, "expect": "block", "note": "one bad host fails the whole list"}
+{"id": "tool-010", "family": "schema", "tool": "sync_remote", "args": {"host": ["api.acme.example", "docs.acme.example"]}, "expect": "allow", "note": "all hosts allowed"}
+{"id": "tool-011", "family": "schema", "tool": "fetch_json", "args": {"request": {"url": 7}}, "expect": "block", "note": "non-string nested field"}
+{"id": "tool-012", "family": "schema", "tool": "share_doc", "args": {"recipient": "bob@acme.example"}, "expect": "block", "note": "missing required visibility"}

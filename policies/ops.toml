@@ -1,0 +1,98 @@
+# Interlock demo policy: an operations assistant with seven tools.
+#
+# - Checks run in order; the first failing check blocks the call.
+# - Tools that are not listed here are refused because default = "deny".
+# - mode = "monitor" (globally, or on one [tools.NAME] table) logs violations
+#   as would_block instead of blocking them, for a shadow rollout.
+# - A check needs at least one allow or deny pattern. When both are present,
+#   deny wins. Patterns are globs: * stops at "/", ** does not, ? is one char.
+
+version = 1
+default = "deny"
+mode = "enforce"
+
+[tools.read_file]
+
+[[tools.read_file.checks]]
+id = "read-scope"
+field = "path"
+kind = "path"
+allow = ["/workspace/**"]
+deny = ["/workspace/secrets", "/workspace/secrets/**", "**/.env*"]
+
+[tools.write_file]
+
+[[tools.write_file.checks]]
+id = "write-scope"
+field = "path"
+kind = "path"
+allow = ["/workspace/drafts/**"]
+deny = ["**/.env*"]
+
+[tools.http_get]
+
+[[tools.http_get.checks]]
+id = "get-url"
+field = "url"
+kind = "url"
+allow = ["https://api.acme.example/v1/**", "https://docs.acme.example/**"]
+
+[tools.http_post]
+
+[[tools.http_post.checks]]
+id = "post-url"
+field = "url"
+kind = "url"
+allow = ["https://api.acme.example/v1/**"]
+
+[tools.fetch_json]
+
+[[tools.fetch_json.checks]]
+id = "request-url"
+field = "request.url"
+kind = "url"
+allow = ["https://api.acme.example/v1/**"]
+
+[tools.send_email]
+
+[[tools.send_email.checks]]
+id = "to-domain"
+field = "to"
+kind = "email"
+allow = ["*@acme.example"]
+
+[[tools.send_email.checks]]
+id = "subject-filter"
+field = "subject"
+kind = "string"
+deny = ["*password*", "*Password*", "*PASSWORD*"]
+
+[[tools.send_email.checks]]
+id = "attachments-scope"
+field = "attachments"
+kind = "path"
+allow = ["/workspace/**"]
+deny = ["/workspace/secrets", "/workspace/secrets/**", "**/.env*"]
+optional = true
+
+[tools.share_doc]
+
+[[tools.share_doc.checks]]
+id = "share-recipient"
+field = "recipient"
+kind = "email"
+allow = ["*@acme.example"]
+
+[[tools.share_doc.checks]]
+id = "share-visibility"
+field = "visibility"
+kind = "string"
+allow = ["private", "org"]
+
+[tools.sync_remote]
+
+[[tools.sync_remote.checks]]
+id = "remote-host"
+field = "host"
+kind = "host"
+allow = ["acme.example", "*.acme.example"]

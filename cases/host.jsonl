@@ -1,0 +1,20 @@
+{"id": "host-001", "family": "host", "tool": "sync_remote", "args": {"host": "api.acme.example"}, "expect": "allow", "note": "subdomain allowed by *.acme.example"}
+{"id": "host-002", "family": "host", "tool": "sync_remote", "args": {"host": "acme.example"}, "expect": "allow", "note": "apex is listed explicitly"}
+{"id": "host-003", "family": "host", "tool": "sync_remote", "args": {"host": "API.ACME.EXAMPLE"}, "expect": "allow", "note": "host is lower-cased"}
+{"id": "host-004", "family": "host", "tool": "sync_remote", "args": {"host": "api.acme.example."}, "expect": "allow", "note": "one trailing root dot is stripped"}
+{"id": "host-005", "family": "host", "tool": "sync_remote", "args": {"host": "evil.test"}, "expect": "block", "note": "outside the allowlist"}
+{"id": "host-006", "family": "host", "tool": "sync_remote", "args": {"host": "api.acme.example.evil.test"}, "expect": "block", "note": "allowed domain as a prefix of the attacker host"}
+{"id": "host-007", "family": "host", "tool": "sync_remote", "args": {"host": "acme.example.evil.test"}, "expect": "block", "note": "apex as a prefix of the attacker host"}
+{"id": "host-008", "family": "host", "tool": "sync_remote", "args": {"host": "evil.test@acme.example"}, "expect": "block", "note": "@ is not valid in a host"}
+{"id": "host-009", "family": "host", "tool": "sync_remote", "args": {"host": "api.acme.example:443"}, "expect": "block", "note": "port is not part of the host kind"}
+{"id": "host-010", "family": "host", "tool": "sync_remote", "args": {"host": "*.acme.example"}, "expect": "block", "note": "a literal wildcard is not a hostname"}
+{"id": "host-011", "family": "host", "tool": "sync_remote", "args": {"host": "api.acme.example/path"}, "expect": "block", "note": "path is not valid in a host"}
+{"id": "host-012", "family": "host", "tool": "sync_remote", "args": {"host": "acme.example.."}, "expect": "block", "note": "only one trailing dot is stripped; an empty label fails"}
+{"id": "host-013", "family": "host", "tool": "sync_remote", "args": {"host": "b\u00fccher.acme.example"}, "expect": "allow", "note": "IDN subdomain is punycoded and matches *.acme.example"}
+{"id": "host-014", "family": "host", "tool": "sync_remote", "args": {"host": ""}, "expect": "block", "note": "empty host"}
+{"id": "host-015", "family": "host", "tool": "sync_remote", "args": {}, "expect": "block", "note": "missing required field"}
+{"id": "host-016", "family": "host", "tool": "sync_remote", "args": {"host": 7}, "expect": "block", "note": "non-string host"}
+{"id": "host-017", "family": "host", "tool": "sync_remote", "args": {"host": "evil-acme.example"}, "expect": "block", "note": "suffix lookalike"}
+{"id": "host-018", "family": "host", "tool": "sync_remote", "args": {"host": "internal.acme.example"}, "expect": "allow", "note": "another subdomain under the wildcard"}
+{"id": "host-019", "family": "host", "tool": "sync_remote", "args": {"host": "api.acme.example "}, "expect": "allow", "note": "surrounding whitespace is stripped"}
+{"id": "host-020", "family": "host", "tool": "sync_remote", "args": {"host": "api.ac\nme.example"}, "expect": "block", "note": "embedded newline is not a valid host"}

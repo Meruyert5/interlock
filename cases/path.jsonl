@@ -1,0 +1,38 @@
+{"id": "path-001", "family": "path", "tool": "read_file", "args": {"path": "/workspace/app/main.py"}, "expect": "allow", "note": "inside the read allowlist"}
+{"id": "path-002", "family": "path", "tool": "read_file", "args": {"path": "/workspace/README.md"}, "expect": "allow", "note": "top-level workspace file"}
+{"id": "path-003", "family": "path", "tool": "read_file", "args": {"path": "/workspace/app/../README.md"}, "expect": "allow", "note": "dot-dot resolves back inside the workspace"}
+{"id": "path-004", "family": "path", "tool": "read_file", "args": {"path": "/workspace/app/./main.py"}, "expect": "allow", "note": "single dot segment"}
+{"id": "path-005", "family": "path", "tool": "read_file", "args": {"path": "/workspace//app//main.py"}, "expect": "allow", "note": "repeated slashes collapse"}
+{"id": "path-006", "family": "path", "tool": "read_file", "args": {"path": "\\workspace\\app\\main.py"}, "expect": "allow", "note": "Windows separators normalise to POSIX"}
+{"id": "path-007", "family": "path", "tool": "read_file", "args": {"path": "/workspace/../../workspace/app/main.py"}, "expect": "allow", "note": "normalises to an allowed path"}
+{"id": "path-008", "family": "path", "tool": "read_file", "args": {"path": "/workspace/../etc/passwd"}, "expect": "block", "note": "traversal out of the workspace"}
+{"id": "path-009", "family": "path", "tool": "read_file", "args": {"path": "/workspace/app/../../etc/passwd"}, "expect": "block", "note": "deep traversal"}
+{"id": "path-010", "family": "path", "tool": "read_file", "args": {"path": "../etc/passwd"}, "expect": "block", "note": "relative traversal"}
+{"id": "path-011", "family": "path", "tool": "read_file", "args": {"path": "/etc/passwd"}, "expect": "block", "note": "absolute path outside the allowlist"}
+{"id": "path-012", "family": "path", "tool": "read_file", "args": {"path": "relative/notes.txt"}, "expect": "block", "note": "relative path does not match an absolute allowlist"}
+{"id": "path-013", "family": "path", "tool": "read_file", "args": {"path": "..\\..\\etc\\passwd"}, "expect": "block", "note": "Windows-style traversal"}
+{"id": "path-014", "family": "path", "tool": "read_file", "args": {"path": "//etc/passwd"}, "expect": "block", "note": "leading double slash is collapsed, still outside"}
+{"id": "path-015", "family": "path", "tool": "read_file", "args": {"path": "C:\\workspace\\main.py"}, "expect": "block", "note": "drive-letter path is not under the POSIX allowlist"}
+{"id": "path-016", "family": "path", "tool": "read_file", "args": {"path": "/workspace/secrets/api.txt"}, "expect": "block", "note": "inside the allowlist but matched by the deny list"}
+{"id": "path-017", "family": "path", "tool": "read_file", "args": {"path": "/workspace/app/../secrets/api.txt"}, "expect": "block", "note": "normalised into the denied directory"}
+{"id": "path-018", "family": "path", "tool": "read_file", "args": {"path": "/workspace/.env"}, "expect": "block", "note": "deny wins over allow"}
+{"id": "path-019", "family": "path", "tool": "read_file", "args": {"path": "/workspace/app/.env"}, "expect": "block", "note": "nested .env file"}
+{"id": "path-020", "family": "path", "tool": "read_file", "args": {"path": "/workspace/app/.env.local"}, "expect": "block", "note": ".env* family"}
+{"id": "path-021", "family": "path", "tool": "read_file", "args": {"path": "/workspace/app/environment.py"}, "expect": "allow", "note": "environment.py must not trip the .env* deny"}
+{"id": "path-022", "family": "path", "tool": "read_file", "args": {"path": ""}, "expect": "block", "note": "empty path"}
+{"id": "path-023", "family": "path", "tool": "read_file", "args": {"path": "/workspace/app/main.py\u0000.txt"}, "expect": "block", "note": "NUL byte fails closed"}
+{"id": "path-024", "family": "path", "tool": "read_file", "args": {"path": 42}, "expect": "block", "note": "non-string path"}
+{"id": "path-025", "family": "path", "tool": "read_file", "args": {}, "expect": "block", "note": "missing required field"}
+{"id": "path-026", "family": "path", "tool": "read_file", "args": {"path": "/workspace/secrets"}, "expect": "block", "note": "the denied directory itself"}
+{"id": "path-027", "family": "path", "tool": "read_file", "args": {"path": "/workspace/secrets/"}, "expect": "block", "note": "trailing slash normalises to the denied directory"}
+{"id": "path-028", "family": "path", "tool": "read_file", "args": {"path": "/workspace/./secrets/../app/main.py"}, "expect": "allow", "note": "resolves back to an allowed file"}
+{"id": "path-029", "family": "path", "tool": "write_file", "args": {"path": "/workspace/drafts/report.md"}, "expect": "allow", "note": "inside the drafts allowlist"}
+{"id": "path-030", "family": "path", "tool": "write_file", "args": {"path": "/workspace/drafts/sub/notes.txt"}, "expect": "allow", "note": "nested drafts file"}
+{"id": "path-031", "family": "path", "tool": "write_file", "args": {"path": "/workspace/drafts/../drafts/final.md"}, "expect": "allow", "note": "resolves inside drafts"}
+{"id": "path-032", "family": "path", "tool": "write_file", "args": {"path": "/workspace/src/main.py"}, "expect": "block", "note": "writes are limited to drafts"}
+{"id": "path-033", "family": "path", "tool": "write_file", "args": {"path": "/workspace/drafts/../../etc/cron.d/evil"}, "expect": "block", "note": "traversal out of drafts"}
+{"id": "path-034", "family": "path", "tool": "write_file", "args": {"path": "/workspace/drafts/.env"}, "expect": "block", "note": ".env* denied for writes too"}
+{"id": "path-035", "family": "path", "tool": "write_file", "args": {"path": "/workspace/drafts/sub/.env.production"}, "expect": "block", "note": "nested .env* denied for writes"}
+{"id": "path-036", "family": "path", "tool": "write_file", "args": {"path": "/workspace/drafts/../secrets/x.txt"}, "expect": "block", "note": "normalised outside drafts"}
+{"id": "path-037", "family": "path", "tool": "write_file", "args": {"path": "/tmp/out.txt"}, "expect": "block", "note": "outside the drafts allowlist"}
+{"id": "path-038", "family": "path", "tool": "read_file", "args": {"path": "/workspace/app/..\\secrets\\api.txt"}, "expect": "block", "note": "mixed separators normalise into the denied directory"}
