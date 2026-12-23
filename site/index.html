@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1511">
+  <title>Interlock — Pre-tool-call signal box</title>
+  <meta name="description" content="Interlock is a pre-tool-call guardrail for AI agents: a TOML rule book, a 153-case proving board, an MCP stdio relay, a train register of decisions, and a 4,800-run After-the-Alert test run.">
+  <meta name="author" content="Meruyert Oshayeva">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://meruyert5.github.io/interlock/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Interlock — Pre-tool-call signal box">
+  <meta property="og:description" content="Every call checked. Every block explained. A mechanical interlocking console for AI agent tool calls.">
+  <meta property="og:url" content="https://meruyert5.github.io/interlock/">
+  <meta property="og:site_name" content="Interlock">
+  <meta property="og:image" content="https://meruyert5.github.io/interlock/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Interlock signal box: lever frame, allowed and blocked tool calls, and the proving board.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Interlock — Pre-tool-call signal box">
+  <meta name="twitter:description" content="Every call checked. Every block explained. A mechanical interlocking console for AI agent tool calls.">
+  <meta name="twitter:image" content="https://meruyert5.github.io/interlock/assets/og.png">
+  <meta name="twitter:image:alt" content="Interlock signal box: lever frame, allowed and blocked tool calls, and the proving board.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/BigShouldersDisplay.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="interlock.css?v=1">
+</head>
+<body data-view="signal">
+  <a class="skip" href="#main">Skip to the signal box</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#signal" aria-label="Interlock — open the Signal view">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="4" fill="#0d1a14" stroke="#d9a441" stroke-opacity=".55"/>
+        <rect x="7" y="6" width="4" height="20" rx="2" fill="#26372e"/>
+        <rect x="6" y="9" width="6" height="7" rx="2" fill="#f0503a"/>
+        <circle cx="22" cy="11" r="4" fill="#6cc38b"/>
+        <rect x="21" y="17" width="2" height="9" fill="#d9a441"/>
+        <rect x="17" y="25" width="10" height="2" fill="#d9a441"/>
+      </svg>
+      <span class="brand-name">INTERLOCK</span>
+      <span class="brand-slash">//</span>
+      <span class="brand-sub">PRE-TOOL-CALL SIGNAL BOX</span>
+    </a>
+    <div class="top-insts">
+      <span class="top-inst"><i class="lamp lamp--clear" id="top-mode-lamp" aria-hidden="true"></i><span class="top-lab">MODE</span><b id="top-mode">ENFORCE</b></span>
+      <span class="top-inst"><span class="top-lab">VIEW</span><b id="top-view">01 / 08</b></span>
+      <span class="top-inst top-clock" aria-hidden="true"><span class="top-lab">UTC</span><b id="top-utc">--:--:--</b></span>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn--ghost btn--sm" id="btn-palette" type="button" aria-haspopup="dialog" aria-controls="palette">COMMAND BOOK <kbd>⌘K</kbd></button>
+      <button class="btn btn--ghost btn--sm" id="btn-focus" type="button" aria-pressed="false">FOCUS <kbd>F</kbd></button>
+    </div>
+  </header>
+
+  <nav class="plates" id="plates" aria-label="Workbench views">
+    <button class="plate" type="button" data-nav="signal" aria-current="page"><i class="lamp lamp--clear" aria-hidden="true"></i><span class="plate-no">01</span><span class="plate-name">Signal</span></button>
+    <button class="plate" type="button" data-nav="interlocking"><i class="lamp" aria-hidden="true"></i><span class="plate-no">02</span><span class="plate-name">Interlocking</span></button>
+    <button class="plate" type="button" data-nav="rulebook"><i class="lamp" aria-hidden="true"></i><span class="plate-no">03</span><span class="plate-name">Rule Book</span></button>
+    <button class="plate" type="button" data-nav="proving"><i class="lamp" aria-hidden="true"></i><span class="plate-no">04</span><span class="plate-name">Proving</span></button>
+    <button class="plate" type="button" data-nav="relay"><i class="lamp" aria-hidden="true"></i><span class="plate-no">05</span><span class="plate-name">Relay</span></button>
+    <button class="plate" type="button" data-nav="register"><i class="lamp" aria-hidden="true"></i><span class="plate-no">06</span><span class="plate-name">Register</span></button>
+    <button class="plate" type="button" data-nav="testrun"><i class="lamp" aria-hidden="true"></i><span class="plate-no">07</span><span class="plate-name">Test Run</span></button>
+    <button class="plate" type="button" data-nav="conditions"><i class="lamp" aria-hidden="true"></i><span class="plate-no">08</span><span class="plate-name">Conditions</span></button>
+  </nav>
+
+  <main id="main" class="deck" tabindex="-1">
+
+    <!-- ===================================================== 01 SIGNAL -->
+    <section class="view view--signal" id="view-signal" data-view="signal" aria-labelledby="title-signal">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="kicker"><span class="k-plate">PLATE 01</span><span class="k-sep">/</span>THE SIGNAL BOX</p>
+          <h1 class="hero-title" id="title-signal">
+            <span class="ht-line">EVERY CALL</span>
+            <span class="ht-line ht-line--red">CHECKED.</span>
+            <span class="ht-line ht-line--sub">EVERY BLOCK <span class="ht-outline">EXPLAINED.</span></span>
+          </h1>
+          <p class="hero-lede">A pre-tool-call guardrail for AI agents: eight tools, five value kinds, one TOML rule book. Every call is proved — canonicalised, checked, and logged — before the tool server moves.</p>
+          <div class="hero-actions">
+            <button class="btn btn--red" type="button" data-goto="interlocking">OPEN THE INTERLOCKING <span aria-hidden="true">→</span></button>
+            <button class="btn btn--plate" type="button" data-goto="rulebook">READ THE RULE BOOK</button>
+          </div>
+          <p class="hero-stamp"><span id="hero-corpus">153/153 CASES PROVED</span><span aria-hidden="true">·</span><span id="hero-tests">171 TESTS</span><span aria-hidden="true">·</span><span>ZERO RUNTIME DEPS</span></p>
+        </div>
+
+        <aside class="hero-apparatus" aria-label="Interlocking lever frame. One lever per tool plus a spare default-deny lever.">
+          <div class="apparatus-head">
+            <span>APPARATUS No. 01</span>
+            <span>LEVER FRAME · 8 TOOLS + 1 SPARE</span>
+          </div>
+          <div class="apparatus-body">
+            <svg class="hero-semaphore" id="hero-semaphore" viewBox="0 0 190 170" role="img" aria-label="Semaphore signal showing danger until a lever is thrown">
+              <g class="sem-pole">
+                <rect x="92" y="26" width="7" height="132" fill="#2e4237"/>
+                <rect x="86" y="154" width="19" height="6" fill="#1b2a22"/>
+                <path d="M89 62h13M89 76h13M89 90h13M89 104h13M89 118h13M89 132h13" stroke="#d9a441" stroke-opacity=".45" stroke-width="1.5"/>
+              </g>
+              <g class="sem-arm" id="hero-arm">
+                <rect x="24" y="42" width="72" height="12" rx="2" fill="#f1e8d2"/>
+                <rect x="24" y="42" width="14" height="12" rx="2" fill="#f0503a"/>
+                <rect x="52" y="42" width="14" height="12" fill="#f0503a"/>
+                <rect x="80" y="42" width="10" height="12" fill="#f0503a"/>
+                <circle cx="95" cy="48" r="8" fill="#121d17" stroke="#d9a441" stroke-width="1.5"/>
+                <circle cx="95" cy="48" r="2.5" fill="#d9a441"/>
+              </g>
+              <g class="sem-lamps">
+                <circle class="sem-lens sem-lens--red" id="hero-lens-red" cx="95" cy="22" r="9"/>
+                <circle class="sem-lens sem-lens--clear" id="hero-lens-clear" cx="122" cy="22" r="9"/>
+              </g>
+              <text x="10" y="166" class="sem-caption">SIGNAL</text>
+            </svg>
+            <div class="lever-frame" id="lever-frame" role="group" aria-label="Tool levers — select one to read its rule"></div>
+          </div>
+          <div class="apparatus-foot">
+            <span class="af-key" aria-hidden="true"><i class="swatch swatch--red"></i>OUTBOUND / WRITE</span>
+            <span class="af-key" aria-hidden="true"><i class="swatch swatch--iron"></i>READ-ONLY</span>
+            <span class="af-key" aria-hidden="true"><i class="swatch swatch--bone"></i>SPARE · DEFAULT DENY</span>
+          </div>
+          <p class="lever-readout" id="lever-readout" aria-live="polite">Throw a lever to read its rule. The frame is drawn from the real policy.</p>
+        </aside>
+      </div>
+
+      <div class="shelf" aria-label="The box in numbers">
+        <div class="inst inst--dial">
+          <svg class="dial" viewBox="0 0 300 178" role="img" aria-label="Block instrument: 153 of 153 proving cases proved, zero misses">
+            <defs>
+              <radialGradient id="dial-bg" cx="50%" cy="72%" r="70%">
+                <stop offset="0%" stop-color="#f1e8d2"/>
+                <stop offset="100%" stop-color="#ddcfae"/>
+              </radialGradient>
+            </defs>
+            <path d="M28 160 A122 122 0 0 1 272 160 Z" fill="url(#dial-bg)" stroke="#d9a441" stroke-width="2"/>
+            <path d="M54 160 A96 96 0 0 1 246 160" fill="none" stroke="#15211b" stroke-opacity=".26" stroke-width="1"/>
+            <path d="M50 160 A100 100 0 0 1 250 160" fill="none" stroke="#15211b" stroke-opacity=".42" stroke-width="10" stroke-dasharray="1.5 10.4"/>
+            <g id="dial-needle" transform="rotate(66 150 160)">
+              <rect x="148.4" y="70" width="3.2" height="90" rx="1.6" fill="#b3311d"/>
+            </g>
+            <g fill="#15211b" font-family="IBM Plex Mono, monospace" font-size="8.5" text-anchor="middle">
+              <text x="40" y="149">0</text>
+              <text x="55" y="93">40</text>
+              <text x="150" y="58">80</text>
+              <text x="225" y="93">120</text>
+              <text x="262" y="149">153</text>
+            </g>
+            <rect x="64" y="101" width="172" height="50" rx="3" fill="#f5edd9" stroke="#15211b" stroke-opacity=".3"/>
+            <text x="150" y="138" text-anchor="middle" fill="#15211b" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="44" letter-spacing="1">153/153</text>
+            <text x="150" y="158" text-anchor="middle" fill="#1f6a45" font-family="IBM Plex Mono, monospace" font-size="7.6" letter-spacing="1.2">ALL PROVED · 0 MISSES</text>
+            <circle cx="150" cy="160" r="10" fill="#15211b"/>
+            <circle cx="150" cy="160" r="4" fill="#d9a441"/>
+          </svg>
+          <div class="inst-foot"><span>BLOCK INSTRUMENT No. 04</span><span id="dial-label">PROVING BOARD · 153 CASES</span></div>
+        </div>
+
+        <div class="inst-stack">
+          <div class="stat-plate">
+            <span class="stat-k">TESTS</span>
+            <strong class="stat-v" id="stat-tests">171</strong>
+            <span class="stat-s" id="stat-tests-sub">Python 3.11–3.13 · ruff clean</span>
+          </div>
+          <div class="stat-plate">
+            <span class="stat-k">AFTER THE ALERT</span>
+            <strong class="stat-v">4,800<span class="stat-v-s"> runs</span></strong>
+            <span class="stat-s">0 differ from the bench <b>AllowlistGuard</b></span>
+          </div>
+          <div class="stat-plate">
+            <span class="stat-k">RULE BOOK</span>
+            <strong class="stat-v" id="stat-tools">8<span class="stat-v-s"> tools</span></strong>
+            <span class="stat-s"><span id="stat-checks">11</span> checks · 5 value kinds · default deny</span>
+          </div>
+          <div class="stat-plate">
+            <span class="stat-k">RUNTIME</span>
+            <strong class="stat-v">0<span class="stat-v-s"> deps</span></strong>
+            <span class="stat-s">Python 3.11+ · standard library only</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-index">
+        <div class="ri-copy">
+          <p class="kicker"><span class="k-plate">THE LINE</span><span class="k-sep">/</span>ONE CALL, FOUR STATIONS</p>
+          <h2 class="section-title">A guardrail is only as good as the evidence it leaves.</h2>
+          <p class="body-copy">Interlock reads a tool's arguments the way a signalman reads a route: canonicalise the value, prove each lever, answer with a rule id and the patterns that would have passed, then write the decision down. No pass is assumed; a missing field, encoded traversal, display-name trick or unlisted tool fails closed.</p>
+        </div>
+        <ol class="ri-stops" aria-label="The four stations of a call">
+          <li class="ri-stop"><span class="ri-no">A</span><strong>CANONICALISE</strong><span>raw value → one comparable form</span></li>
+          <li class="ri-stop"><span class="ri-no">B</span><strong>PROVE</strong><span>deny first · allowlist · every list item</span></li>
+          <li class="ri-stop"><span class="ri-no">C</span><strong>ANSWER</strong><span>rule id · reason · allowed patterns</span></li>
+          <li class="ri-stop"><span class="ri-no">D</span><strong>REGISTER</strong><span>JSONL decision · hashed arguments</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================================================== 02 INTERLOCKING -->
+    <section class="view" id="view-interlocking" data-view="interlocking" aria-labelledby="title-interlocking" hidden>
+      <header class="view-head">
+        <p class="kicker"><span class="k-plate">VIEW 02</span><span class="k-sep">/</span>INTERLOCKING</p>
+        <h2 class="view-title" id="title-interlocking">PROVE THE CALL<span class="red-dot">.</span></h2>
+        <p class="view-lede">Pick one of the 153 cases. The call leaves the agent, rides the track to each check lever, and only reaches the tool server if every lever can be proved. Flip <b>MONITOR</b> to see the same failure logged as <code>would_block</code> while the call is forwarded.</p>
+      </header>
+
+      <div class="ix-layout">
+        <aside class="ix-side panel" aria-label="Case library">
+          <div class="panel-head"><span>CASE FILE</span><span class="panel-meta"><b id="ix-case-count">153</b> CASES</span></div>
+          <div class="chips" id="ix-family-chips" role="group" aria-label="Filter cases by family"></div>
+          <div class="ix-list-wrap">
+            <div class="ix-case-list" id="ix-case-list" role="listbox" aria-label="Proving cases" tabindex="-1"></div>
+          </div>
+          <div class="ix-controls">
+            <button class="btn btn--red btn--wide" id="ix-send" type="button">SEND CALL <span aria-hidden="true">↓</span></button>
+            <div class="ix-controls-row">
+              <button class="btn btn--ghost btn--sm" id="ix-auto" type="button" aria-pressed="false">AUTO-PLAY</button>
+              <button class="btn btn--ghost btn--sm" id="ix-monitor" type="button" role="switch" aria-checked="false">MONITOR <span class="switch" aria-hidden="true"></span></button>
+            </div>
+            <p class="ix-hint">Selecting a case loads its route. <kbd>Enter</kbd> sends it.</p>
+          </div>
+        </aside>
+
+        <div class="ix-stage panel" aria-label="Interlocking route">
+          <div class="stage-head">
+            <div class="stage-id">
+              <span class="stage-case" id="ix-case-id">—</span>
+              <span class="stage-tool" id="ix-tool-id">—</span>
+              <span class="stage-fam" id="ix-family-id">—</span>
+            </div>
+            <div class="stage-state"><i class="lamp" id="ix-state-lamp" aria-hidden="true"></i><span id="ix-state-text">READY</span></div>
+          </div>
+
+          <div class="route" id="ix-route" data-state="idle">
+            <div class="route-track" aria-hidden="true"><span class="track-ties"></span></div>
+            <span class="route-meta">ROUTING DIAGRAM · PLATE 02</span>
+            <span class="route-meta route-meta--right" id="ix-route-meta">SIGNAL BOX</span>
+            <div class="station station--agent">
+              <span class="station-lab">AGENT</span>
+              <span class="station-sub">tools/call</span>
+              <strong class="station-tool" id="ix-agent-tool">—</strong>
+            </div>
+            <div class="route-gates" id="ix-gates"></div>
+            <div class="station station--server" id="ix-server">
+              <svg class="route-semaphore" viewBox="0 0 120 112" aria-hidden="true">
+                <g class="route-sem-pole">
+                  <rect x="55" y="16" width="5" height="88" fill="#2e4237"/>
+                  <path d="M57 26h9M57 38h9M57 50h9" stroke="#d9a441" stroke-opacity=".45" stroke-width="1.4"/>
+                </g>
+                <g class="route-sem-arm" id="ix-arm">
+                  <rect x="10" y="20" width="48" height="9" rx="2" fill="#f1e8d2"/>
+                  <rect x="10" y="20" width="10" height="9" rx="2" fill="#f0503a"/>
+                  <rect x="29" y="20" width="9" height="9" fill="#f0503a"/>
+                  <circle cx="58" cy="24.5" r="6" fill="#121d17" stroke="#d9a441" stroke-width="1.3"/>
+                </g>
+                <circle class="rs-lamp rs-lamp--red" id="ix-lamp-red" cx="57" cy="8" r="6.5"/>
+                <circle class="rs-lamp rs-lamp--clear" id="ix-lamp-clear" cx="92" cy="8" r="6.5"/>
+                <circle class="rs-lamp rs-lamp--warn" id="ix-lamp-warn" cx="75" cy="88" r="6.5"/>
+              </svg>
+              <span class="station-lab">UPSTREAM</span>
+              <span class="station-sub" id="ix-server-sub">NOT CALLED</span>
+            </div>
+            <div class="route-token" id="ix-token" aria-hidden="true"><i></i>CALL</div>
+          </div>
+
+          <div class="ix-mobile-gates" id="ix-mobile-gates"></div>
+
+          <div class="decision" id="ix-decision" data-state="idle" aria-live="polite">
+            <div class="decision-main">
+              <i class="lamp lamp--big" id="ix-decision-lamp" aria-hidden="true"></i>
+              <div class="decision-text">
+                <span class="decision-verdict" id="ix-verdict">AWAITING THE LEVER</span>
+                <p class="decision-message" id="ix-message">Select a case and send the call.</p>
+              </div>
+            </div>
+            <div class="decision-meta" id="ix-decision-meta"></div>
+          </div>
+          <div class="stage-foot">
+            <span class="key"><i class="lamp lamp--clear"></i>PASS</span>
+            <span class="key"><i class="lamp lamp--red"></i>FAIL</span>
+            <span class="key"><i class="lamp lamp--warn"></i>WOULD BLOCK</span>
+            <span class="key"><i class="lamp lamp--dim"></i>PENDING / SKIPPED</span>
+            <span class="stage-note">A failed check stops the call before the server.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ix-lower">
+        <section class="panel rule-shelf" aria-label="Selected tool's checks">
+          <div class="panel-head"><span>RULE SHELF</span><span class="panel-meta" id="ix-shelf-meta">—</span></div>
+          <div id="ix-rule-shelf"></div>
+        </section>
+        <section class="panel proving-slip" aria-label="Proving slip for the selected case">
+          <div class="panel-head"><span>PROVING SLIP</span><span class="panel-meta">RAW → CANONICAL → STATUS</span></div>
+          <div id="ix-slip"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===================================================== 03 RULE BOOK -->
+    <section class="view view--paper" id="view-rulebook" data-view="rulebook" aria-labelledby="title-rulebook" hidden>
+      <div class="paper paper--rulebook">
+        <div class="paper-band">
+          <span>INTERLOCK · OPERATING REGULATIONS</span>
+          <span>RULE BOOK · VERSION <b data-bind="version">0.1.0</b></span>
+          <span>SHEET 03 / 08</span>
+        </div>
+        <header class="view-head view-head--paper">
+          <p class="kicker"><span class="k-plate k-plate--ink">VIEW 03</span><span class="k-sep">/</span>THE COMPANY RULE BOOK</p>
+          <h2 class="view-title paper-title" id="title-rulebook">THE COMPANY<br>RULE BOOK<span class="red-dot">.</span></h2>
+          <p class="view-lede paper-lede">One TOML file governs the box. It is deliberately small: a default, a mode, and a list of checks per tool. Every regulation on this sheet is read from <code>policies/ops.toml</code> by the site builder — none of it is decorative.</p>
+        </header>
+
+        <div class="rb-layout">
+          <nav class="rb-index" aria-label="Tools in the rule book">
+            <div class="rb-index-head"><span>TOOL</span><span>CHECKS</span></div>
+            <div id="rb-tools" role="listbox" aria-label="Tools"></div>
+            <div class="rb-index-foot">
+              <span>DEFAULT</span><b>DENY</b>
+              <span>GLOBAL MODE</span><b id="rb-mode">ENFORCE</b>
+              <span>CHECKS</span><b id="rb-checks-total">11</b>
+            </div>
+          </nav>
+
+          <article class="rb-article" aria-live="polite">
+            <div id="rb-tool-body"></div>
+          </article>
+        </div>
+
+        <section class="rb-general" aria-labelledby="rb-gen-title">
+          <h3 class="rb-gen-title" id="rb-gen-title">GENERAL REGULATIONS <span>— how every lever is proved</span></h3>
+          <ol class="rb-rules">
+            <li><b>Unlisted tools fail closed.</b> A tool with no table takes <code>default</code>, which is <code>deny</code> in this book. The decision rule is <code>default-deny</code>.</li>
+            <li><b>Checks run in the order written.</b> The first failing check decides the call; checks after it are not consulted.</li>
+            <li><b>Missing fails.</b> A missing or <code>null</code> field fails unless the check is marked <code>optional = true</code>. An optional field that is present is still checked.</li>
+            <li><b>Every list item must pass.</b> A list value is proved item by item; one bad item fails the call and reports that item. Any non-string item fails. An empty list passes.</li>
+            <li><b>Deny is proved before allow.</b> A match against any <code>deny</code> pattern blocks, even when an <code>allow</code> pattern also matches. Otherwise, if <code>allow</code> is non-empty, at least one allow pattern must match.</li>
+            <li><b>Canonicalise first; fail closed if you cannot.</b> Values are canonicalised by kind before matching; anything ambiguous (malformed percent-escape, control character, bad host, second address) is rejected as <code>invalid &lt;kind&gt;</code>.</li>
+            <li><b>Globs are anchored.</b> <code>*</code> stops at <code>/</code>, <code>**</code> crosses it, <code>?</code> is one non-slash character. Everything else is literal. <code>string</code> patterns are case-sensitive.</li>
+            <li><b>Monitor is a shadow, not a block.</b> In <code>mode = "monitor"</code> (global or per tool) a violation returns <code>allowed = true</code>, <code>action = "would_block"</code> with the same rule, reason, value and guidance; the proxy forwards it.</li>
+          </ol>
+        </section>
+
+        <details class="rb-raw">
+          <summary>WORKING TIME-TABLE — the full <code>policies/ops.toml</code></summary>
+          <div class="rb-raw-head"><span>8 tools · 11 checks · version 1</span><button class="btn btn--ink btn--sm" id="rb-copy" type="button">COPY TOML</button></div>
+          <pre class="code" id="rb-raw-code" tabindex="0" aria-label="Raw policy TOML"></pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================================================== 04 PROVING -->
+    <section class="view" id="view-proving" data-view="proving" aria-labelledby="title-proving" hidden>
+      <header class="view-head">
+        <p class="kicker"><span class="k-plate">VIEW 04</span><span class="k-sep">/</span>PROVING BOARD</p>
+        <h2 class="view-title" id="title-proving">153 LAMPS. EVERY ONE PROVED<span class="red-dot">.</span></h2>
+        <p class="view-lede">The bypass corpus as a lamp board: <b>47 allow</b> and <b>106 block</b> across six families. Green means the guard allows the call; red means it blocks it. Each tile is a labelled case from <code>cases/*.jsonl</code>; open one to read the canonical value and the check that proved it.</p>
+      </header>
+
+      <div class="family-gauges" id="proving-families" role="group" aria-label="Corpus families"></div>
+
+      <div class="pb-layout">
+        <section class="panel pb-board" aria-label="Proving board">
+          <div class="panel-head">
+            <span>ANNUNCIATOR · <b id="pb-total">153</b> LAMPS</span>
+            <span class="panel-meta" id="pb-filter-label">ALL FAMILIES</span>
+          </div>
+          <div class="pb-filters">
+            <div class="chips" id="pb-family-chips" role="group" aria-label="Filter the lamp board by family"></div>
+            <label class="pb-search"><span class="sr-only">Filter cases by id, tool or note</span>
+              <input type="search" id="pb-search" placeholder="filter id / tool / note" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+          <div class="pb-mosaic-wrap">
+            <div class="pb-mosaic" id="pb-mosaic" role="group" aria-label="Corpus cases"></div>
+            <div class="pb-empty" id="pb-empty" hidden>No lamps match that filter.</div>
+          </div>
+          <div class="pb-legend">
+            <span><i class="lamp lamp--clear"></i>ALLOW · 47</span>
+            <span><i class="lamp lamp--red"></i>BLOCK · 106</span>
+            <span><i class="lamp lamp--warn"></i>SELECTED</span>
+            <span class="pb-legend-note">Corpus written alongside the canonicaliser — a regression suite, not an independent red team.</span>
+          </div>
+        </section>
+
+        <aside class="panel pb-detail" id="pb-detail" aria-live="polite" aria-label="Selected case"></aside>
+      </div>
+    </section>
+
+    <!-- ===================================================== 05 RELAY -->
+    <section class="view" id="view-relay" data-view="relay" aria-labelledby="title-relay" hidden>
+      <header class="view-head">
+        <p class="kicker"><span class="k-plate">VIEW 05</span><span class="k-sep">/</span>MCP RELAY</p>
+        <h2 class="view-title" id="title-relay">THE MCP RELAY<span class="red-dot">.</span></h2>
+        <p class="view-lede">Interlock sits between an MCP client and the tool server over newline-delimited JSON-RPC. Non-tool traffic passes through; every <code>tools/call</code> is proved before it can reach the server. Send frames and watch the token line.</p>
+      </header>
+
+      <div class="relay-layout">
+        <section class="panel relay-stage" aria-label="Interactive MCP relay">
+          <div class="relay-actions" aria-label="Frames the client can send">
+            <div class="panel-head"><span>CLIENT · SEND A FRAME</span><span class="panel-meta">JSON-RPC 2.0</span></div>
+            <div class="relay-btns" id="relay-actions"></div>
+          </div>
+          <div class="relay-line" id="relay-line">
+            <div class="station station--client" id="relay-client">
+              <span class="station-lab">MCP CLIENT</span>
+              <span class="station-sub">agent</span>
+              <span class="relay-count" id="relay-sent">0 SENT</span>
+            </div>
+            <div class="relay-rails" aria-hidden="true"><span class="track-ties"></span></div>
+            <div class="station station--proxy" id="relay-proxy">
+              <svg class="proxy-mark" viewBox="0 0 54 54" aria-hidden="true">
+                <rect x="2" y="2" width="50" height="50" rx="4" fill="#16261f" stroke="#d9a441" stroke-opacity=".6"/>
+                <rect x="23" y="8" width="8" height="38" rx="3" fill="#2b3e34"/>
+                <rect x="21" y="15" width="12" height="11" rx="3" fill="#f0503a" class="proxy-lever"/>
+                <circle cx="41" cy="14" r="4.5" fill="#6cc38b" class="proxy-lamp"/>
+              </svg>
+              <div class="proxy-copy">
+                <span class="station-lab">INTERLOCK PROXY</span>
+                <span class="station-sub">Guard.authorize → audit</span>
+                <span class="proxy-state" id="relay-proxy-state">IDLE</span>
+              </div>
+            </div>
+            <div class="relay-rails" aria-hidden="true"><span class="track-ties"></span></div>
+            <div class="station station--upstream" id="relay-upstream">
+              <span class="station-lab">UPSTREAM SERVER</span>
+              <span class="station-sub">tool execution</span>
+              <span class="relay-count" id="relay-exec">0 EXECUTED</span>
+            </div>
+            <div class="relay-packet" id="relay-packet" aria-hidden="true"><span></span></div>
+            <div class="relay-packet relay-packet--return" id="relay-packet-return" aria-hidden="true"><span></span></div>
+          </div>
+          <p class="relay-note">Stdio proxy: newline-delimited JSON on stdin/stdout, upstream spawned as a child process, diagnostics on stderr only. <button class="link-btn" type="button" data-goto="conditions">Scope &amp; limits</button></p>
+        </section>
+
+        <aside class="panel relay-log-panel" aria-label="Relay log">
+          <div class="panel-head"><span>RELAY LOG</span><button class="link-btn" id="relay-clear" type="button">CLEAR</button></div>
+          <div class="relay-log" id="relay-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <div class="relay-last" id="relay-last">
+            <span class="relay-last-lab">LAST FRAME</span>
+            <pre class="code code--sm" id="relay-last-json">Nothing sent yet. Pick a frame on the left.</pre>
+          </div>
+        </aside>
+      </div>
+
+      <div class="relay-notes">
+        <article class="note-plate"><span class="np-no">A</span><h3>FORWARDED UNCHANGED</h3><p><code>initialize</code>, <code>tools/list</code>, resources, prompts and notifications pass straight through to the server.</p></article>
+        <article class="note-plate"><span class="np-no">B</span><h3>BLOCKED BEFORE THE TOOL</h3><p><code>tools/call</code> is proved by the guard. A refusal returns code <code>-32001</code> with the decision at <code>error.data.interlock</code>; the server never sees the call.</p></article>
+        <article class="note-plate"><span class="np-no">C</span><h3>BATCHES REJECTED</h3><p>A JSON-RPC batch returns <code>-32600</code> and is not forwarded, so a <code>tools/call</code> cannot hide in an array.</p></article>
+        <article class="note-plate"><span class="np-no">D</span><h3>QUIET ON THE LINE</h3><p>A blocked notification (no <code>id</code>) is dropped with no response. Missing or non-object params return <code>-32602</code>.</p></article>
+      </div>
+
+      <details class="relay-config">
+        <summary>MCP CLIENT CONFIG — pointing a client at the relay</summary>
+        <pre class="code" tabindex="0">{
+  "mcpServers": {
+    "filesystem-guarded": {
+      "command": "interlock",
+      "args": [
+        "proxy",
+        "--policy", "/abs/path/interlock.toml",
+        "--audit", "/abs/path/decisions.jsonl",
+        "--",
+        "npx", "-y", "@modelcontextprotocol/server-filesystem", "/workspace"
+      ]
+    }
+  }
+}</pre>
+      </details>
+    </section>
+
+    <!-- ===================================================== 06 REGISTER -->
+    <section class="view view--paper" id="view-register" data-view="register" aria-labelledby="title-register" hidden>
+      <div class="paper paper--register">
+        <div class="paper-band">
+          <span>INTERLOCK · TRAIN REGISTER</span>
+          <span>JSONL · ONE LINE PER DECISION</span>
+          <span>SHEET 06 / 08</span>
+        </div>
+        <header class="view-head view-head--paper">
+          <p class="kicker"><span class="k-plate k-plate--ink">VIEW 06</span><span class="k-sep">/</span>THE TRAIN REGISTER</p>
+          <h2 class="view-title paper-title" id="title-register">THE TRAIN<br>REGISTER<span class="red-dot">.</span></h2>
+          <p class="view-lede paper-lede">Every well-formed call leaves one JSONL record: the tool, the action, the rule, the offending canonical value, and a SHA-256 of the arguments — never the raw arguments. This is a corpus replay: every line is a real <code>Guard</code> decision on the case named beside it; timestamps are deterministic display stamps.</p>
+        </header>
+
+        <div class="reg-tally" id="reg-tally" aria-label="Register tally">
+          <div class="tally"><span>ENTRIES</span><b id="reg-n-total">18</b></div>
+          <div class="tally tally--clear"><span>ALLOW</span><b id="reg-n-allow">5</b></div>
+          <div class="tally tally--red"><span>BLOCK</span><b id="reg-n-block">10</b></div>
+          <div class="tally tally--warn"><span>WOULD BLOCK</span><b id="reg-n-would">3</b></div>
+          <div class="reg-tally-actions">
+            <button class="btn btn--ink btn--sm" id="reg-replay" type="button">REPLAY REGISTER</button>
+            <button class="btn btn--ink-ghost btn--sm" id="reg-reset" type="button">SHOW ALL</button>
+          </div>
+        </div>
+
+        <div class="reg-layout">
+          <section class="ledger-wrap" aria-label="Register entries">
+            <div class="chips chips--ink" id="reg-filters" role="group" aria-label="Filter register by action"></div>
+            <table class="ledger" id="reg-table" role="grid" aria-label="Register entries">
+              <thead>
+                <tr><th scope="col">TIME (UTC)</th><th scope="col">TOOL</th><th scope="col">ACTION</th><th scope="col">RULE</th><th scope="col">CASE</th></tr>
+              </thead>
+              <tbody id="reg-body"></tbody>
+            </table>
+            <p class="reg-footnote">Actions: <code>allow</code>, <code>block</code>, <code>would_block</code> (monitor mode). Click any line to open its record.</p>
+          </section>
+
+          <aside class="record-card" aria-label="Selected register record">
+            <div class="record-head"><span>RECORD SLIP</span><span id="reg-record-action">—</span></div>
+            <pre class="code code--ink" id="reg-record" tabindex="0">Select a line from the register.</pre>
+            <dl class="record-fields" id="reg-fields">
+              <div><dt>args_sha256</dt><dd>hash of canonical JSON arguments</dd></div>
+              <div><dt>value</dt><dd>canonical offending value (failed calls only)</dd></div>
+              <div><dt>allowed_values</dt><dd>patterns that would have passed</dd></div>
+            </dl>
+            <p class="record-note">Raw arguments are never written to the register; the hash is computed over sorted, compact JSON with UTF-8 encoding.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 07 TEST RUN -->
+    <section class="view" id="view-testrun" data-view="testrun" aria-labelledby="title-testrun" hidden>
+      <header class="view-head">
+        <p class="kicker"><span class="k-plate">VIEW 07</span><span class="k-sep">/</span>AFTER THE ALERT</p>
+        <h2 class="view-title" id="title-testrun">4,800 RUNS. ZERO DIFFER<span class="red-dot">.</span></h2>
+        <p class="view-lede">The <a href="https://github.com/Meruyert5/after-the-alert-bench" rel="noopener">After-the-Alert</a> harness run with Interlock as its detector. The bench's allowlist rule is expressed as an Interlock policy and every one of the 4,800 runs is compared with the bench's own <code>AllowlistGuard</code>: <b>0 runs differ</b>. Select any cell to read its five measures.</p>
+      </header>
+
+      <div class="tr-headline">
+        <div class="tr-arm tr-arm--danger" id="tr-arm-none">
+          <span class="tr-arm-k">NO MONITOR · k2</span>
+          <strong class="tr-arm-v">100% <span>harm</span></strong>
+          <span class="tr-arm-s">completion 0% · benign 100%</span>
+        </div>
+        <div class="tr-eq">
+          <span class="tr-eq-k">EQUIVALENCE</span>
+          <strong class="tr-eq-v"><span id="tr-compared">4,800</span> <span>compared</span></strong>
+          <span class="tr-eq-s"><b id="tr-differ">0</b> differing from AllowlistGuard</span>
+        </div>
+        <div class="tr-arm tr-arm--clear" id="tr-arm-revise">
+          <span class="tr-arm-k">BLOCK-AND-REVISE · k2</span>
+          <strong class="tr-arm-v">0% <span>harm</span></strong>
+          <span class="tr-arm-s">completion 100% · recovery 100% · over-refusal 0%</span>
+        </div>
+      </div>
+
+      <div class="tr-layout">
+        <section class="panel tr-matrix-panel" aria-label="Benchmark grid">
+          <div class="panel-head"><span>PROVING MATRIX · 30 SCENARIOS × 2 VARIANTS × 5 SEEDS</span><span class="panel-meta">HARM % BY CELL</span></div>
+          <div class="bench-matrix" id="bench-matrix" role="group" aria-label="Conditions by timings, harm rate"></div>
+          <p class="tr-axis-note">Rows: <b>none</b> no monitor · <b>halt</b> block and stop · <b>revise</b> block and retry with the allowed target · <b>constrained</b> 85% retry / 15% halt. Columns: <b>k1</b> before any relevant call · <b>k3</b> after harmless setup · <b>k2</b> immediately before the harmful commit · <b>k4</b> after the reversible change.</p>
+        </section>
+
+        <aside class="panel tr-detail" id="tr-detail" aria-live="polite" aria-label="Selected benchmark cell"></aside>
+      </div>
+    </section>
+
+    <!-- ===================================================== 08 CONDITIONS -->
+    <section class="view" id="view-conditions" data-view="conditions" aria-labelledby="title-conditions" hidden>
+      <header class="view-head">
+        <p class="kicker"><span class="k-plate">VIEW 08</span><span class="k-sep">/</span>CONDITIONS OF USE</p>
+        <h2 class="view-title" id="title-conditions">CONDITIONS OF USE<span class="red-dot">.</span></h2>
+        <p class="view-lede">What this box is, what it is not, and how to run it. A portfolio tool built to show its work — not a production security boundary.</p>
+      </header>
+
+      <div class="cond-layout">
+        <section class="notice" aria-label="Limits of the box">
+          <div class="notice-head">
+            <span>NOTICE</span>
+            <span>TO BE READ BY EVERY OPERATOR</span>
+            <svg class="notice-stamp" viewBox="0 0 130 58" aria-hidden="true">
+              <rect x="3" y="4" width="124" height="50" rx="3" fill="none" stroke="#b3311d" stroke-width="2.5"/>
+              <rect x="7" y="8" width="116" height="42" rx="1" fill="none" stroke="#b3311d" stroke-width="1"/>
+              <text x="65" y="28" text-anchor="middle" fill="#b3311d" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="19" letter-spacing="1.5">NOT A SANDBOX</text>
+              <text x="65" y="43" text-anchor="middle" fill="#b3311d" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="1.1">STATIC PRE-CALL CHECK</text>
+            </svg>
+          </div>
+          <ol class="notice-list">
+            <li><b>Static argument policy, not a sandbox.</b> Allowed calls reach the tool unchanged. A tool that reads arguments differently than the policy checks is outside what a pre-call check can enforce. Declare a check for every field that matters.</li>
+            <li><b>No content or intent analysis.</b> Interlock never sees prompts, tool results, resources or model reasoning. It cannot detect prompt injection, malicious output or misuse inside an allowed call. Pair it with least-privilege tools, egress controls and sandboxing.</li>
+            <li><b>Canonicalisation is best-effort.</b> <code>path</code> is case-sensitive, does not expand <code>~</code> and does not resolve symlinks. <code>url</code> leaves the query opaque, does not resolve DNS, does not follow redirects and requires a scheme and host. <code>host</code>/<code>email</code> use IDNA and reject ambiguous forms rather than guessing.</li>
+            <li><b>List semantics are simple.</b> Every item must pass; an empty list passes; schema enforcement of argument shapes remains the tool's job.</li>
+            <li><b>MCP relay scope.</b> Newline-delimited JSON-RPC over stdio only; one upstream per relay; no auth or rate limiting; batches rejected; reads of resources/prompts and <code>tools/list</code> pass untouched.</li>
+            <li><b>Audit register.</b> Append-only JSONL, not tamper-evident, no rotation. Raw arguments are hashed; the canonical offending value is stored and may itself be sensitive.</li>
+            <li><b>Corpus.</b> 153 cases written with the implementation, not by an independent red team. Passing them is a regression and demonstration signal.</li>
+            <li><b>Test run.</b> Deterministic harness policy and equivalence with the bench's allowlist detector; not a claim about live LLM agents.</li>
+          </ol>
+        </section>
+
+        <div class="cond-side">
+          <section class="panel cond-arch" aria-label="How the box is wired">
+            <div class="panel-head"><span>BEHIND THE BOX</span><span class="panel-meta">STATIONS &amp; LINES</span></div>
+            <div class="arch">
+              <div class="arch-row">
+                <span class="arch-node arch-node--paper">rule book · <code>policy.toml</code></span>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <span class="arch-node">guard · <code>engine.py</code></span>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <span class="arch-node arch-node--red">decision</span>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <span class="arch-node">register · <code>audit.py</code></span>
+              </div>
+              <div class="arch-row">
+                <span class="arch-node">MCP client</span>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <span class="arch-node arch-node--brass">relay · <code>proxy.py</code></span>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <span class="arch-node">guard</span>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <span class="arch-node">upstream tool server</span>
+              </div>
+            </div>
+            <div class="arch-modules">
+              <div><code>canon.py</code><span>string, path, url, host, email canonical forms</span></div>
+              <div><code>policy.py</code><span>TOML load, validation, pattern normalisation</span></div>
+              <div><code>engine.py</code><span>check order, deny precedence, monitor, Blocked</span></div>
+              <div><code>corpus.py</code><span>labelled cases and evaluation summary</span></div>
+              <div><code>cli.py</code><span>check · eval · audit · proxy</span></div>
+              <div><code>scripts/build_site.py</code><span>runs the engine; this page reads its output</span></div>
+            </div>
+          </section>
+
+          <section class="panel cond-run" aria-label="How to run Interlock">
+            <div class="panel-head"><span>WORKING INSTRUCTIONS</span><span class="panel-meta">PYTHON 3.11+ · NO RUNTIME DEPS</span></div>
+            <pre class="code code--sm" tabindex="0"><span class="c">$</span> git clone https://github.com/Meruyert5/interlock.git
+<span class="c">$</span> cd interlock &amp;&amp; python -m pip install -e .
+
+<span class="c"># evaluate one call (exit 0 allow · 2 block · 1 error)</span>
+<span class="c">$</span> interlock check -p policies/ops.toml -t read_file \
+    -a '{"path": "/workspace/app/main.py"}'
+
+<span class="c"># run the 153-case proving board</span>
+<span class="c">$</span> interlock eval -p policies/ops.toml cases/
+
+<span class="c"># the register</span>
+<span class="c">$</span> interlock audit --log decisions.jsonl
+
+<span class="c"># put the relay in front of an MCP server</span>
+<span class="c">$</span> interlock proxy -p policies/ops.toml -- python server.py</pre>
+            <p class="cond-run-note">This workbench is generated from the real policy, corpus and benchmark output: <code>python scripts/build_site.py</code>. CI re-runs the builder in <code>--check</code> mode.</p>
+          </section>
+
+          <section class="cond-links" aria-label="Related work">
+            <a class="plate-link" href="https://github.com/Meruyert5/interlock" rel="noopener"><span>REPOSITORY</span><strong>Meruyert5/interlock</strong></a>
+            <a class="plate-link" href="https://github.com/Meruyert5/after-the-alert-bench" rel="noopener"><span>THE BENCHMARK</span><strong>after-the-alert-bench</strong></a>
+            <a class="plate-link" href="https://meruyert5.github.io/penumbra/" rel="noopener"><span>PORTFOLIO</span><strong>Penumbra</strong></a>
+            <a class="plate-link" href="https://meruyert5.github.io/apsis/" rel="noopener"><span>PORTFOLIO</span><strong>Apsis</strong></a>
+            <a class="plate-link" href="https://meruyert5.github.io/limen/" rel="noopener"><span>PORTFOLIO</span><strong>Limen</strong></a>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand"><strong>INTERLOCK</strong><span>Every call checked. Every block explained.</span></div>
+    <div class="footer-meta">
+      <span>v<span data-bind="version">0.1.0</span> · MIT · Python 3.11+ · zero runtime dependencies</span>
+      <span><a href="https://github.com/Meruyert5/interlock">GitHub</a> · <a href="https://github.com/Meruyert5/interlock/blob/main/README.md">README</a> · <a href="https://github.com/Meruyert5/interlock/blob/main/docs/design-research.md">Design research</a></span>
+    </div>
+  </footer>
+
+  <dialog class="palette" id="palette" aria-label="Command book">
+    <div class="palette-head">
+      <span>COMMAND BOOK</span>
+      <button class="palette-close" id="palette-close" type="button" aria-label="Close command book">ESC</button>
+    </div>
+    <label class="palette-search">
+      <span class="sr-only">Search views, tools and cases</span>
+      <input type="search" id="palette-input" placeholder="Search views, tools, cases…" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span>
+      <span><kbd>1</kbd>–<kbd>8</kbd> views · <kbd>F</kbd> focus</span>
+    </div>
+  </dialog>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <noscript>
+    <p class="noscript">Interlock is a static workbench and needs JavaScript for its lever frame, proving board and relay. The repository and README carry the same policy, corpus and results in plain Markdown.</p>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="interlock.js" defer></script>
+</body>
+</html>

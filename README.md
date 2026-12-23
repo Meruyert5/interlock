@@ -3,42 +3,47 @@
 **Every call checked. Every block explained.**
 
 [![CI](https://github.com/Meruyert5/interlock/actions/workflows/ci.yml/badge.svg)](https://github.com/Meruyert5/interlock/actions/workflows/ci.yml)
+[![Workbench](https://img.shields.io/badge/workbench-live-d9a441)](https://meruyert5.github.io/interlock/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Tests 171](https://img.shields.io/badge/tests-171%20passing-2ea043)](tests)
+[![Tests 175](https://img.shields.io/badge/tests-175%20passing-2ea043)](tests)
 [![Bypass corpus 153/153](https://img.shields.io/badge/bypass%20corpus-153%2F153-6f42c1)](cases)
 [![Runtime deps 0](https://img.shields.io/badge/runtime%20deps-0-1f6feb)](pyproject.toml)
 [![MCP stdio](https://img.shields.io/badge/MCP-stdio%20proxy-1f6feb)](interlock/proxy.py)
+[![Workbench Lighthouse](https://img.shields.io/badge/workbench%20Lighthouse-a11y%20%C2%B7%20bp%20%C2%B7%20seo%20100-2ea043)](https://meruyert5.github.io/interlock/)
 
-![Interlock decision card: an allowed read, a blocked URL traversal, a blocked email recipient](docs/assets/interlock-decision.png)
+![Interlock workbench: the Signal view with a nine-lever frame, semaphore and block instrument](docs/assets/workbench-signal.png)
 
-Interlock is a **pre-tool-call guardrail for AI agents**. It evaluates every tool call
-against a TOML policy before the call reaches the tool, canonicalises the argument that
-decides where the call lands, returns a structured refusal the agent can act on, and
-records the decision.
+**[Open the live workbench →](https://meruyert5.github.io/interlock/)** — a signal box with eight views: Signal, Interlocking, Rule Book, Proving, Relay, Register, Test Run and Conditions.
 
-It runs in two places:
+Interlock is a **pre-tool-call guardrail for AI agents** and a machine for showing its work. It evaluates every tool call against a TOML policy before the call reaches the tool, canonicalises the argument that decides where the call lands, returns a structured refusal the agent can act on, records the decision, and visualises the whole chain in a signal-box workbench.
 
+It runs in three places:
+
+- **Workbench** — [meruyert5.github.io/interlock](https://meruyert5.github.io/interlock/): prove any of the 153 cases route-by-route, flip monitor mode, replay the register, send frames through the MCP relay
 - **MCP stdio proxy** — put it between an MCP client and an upstream tool server:
   `interlock proxy --policy interlock.toml -- python server.py`
 - **Python library** — `Guard(load_policy(...)).authorize(tool, arguments)` or `.require(...)`
 
 > **Project status: portfolio tool, not a production security boundary.** It enforces
 > argument policies at the tool-call boundary and shows its work: a 153-case bypass
-> corpus, 171 tests, and a measured run on the After-the-Alert benchmark harness. It is
-> a static pre-call check. It does not sandbox the tool, inspect tool output, follow
-> redirects, or replace egress controls. Limits are listed [below](#limits-and-what-it-is-not).
+> corpus, 175 tests, a live workbench generated from the real policy and corpus, and a
+> measured run on the After-the-Alert benchmark harness. It is a static pre-call check.
+> It does not sandbox the tool, inspect tool output, follow redirects, or replace egress
+> controls. Limits are listed [below](#limits-and-what-it-is-not).
 
 ## Reviewer path
 
 | Time | Open | Why it matters |
 | --- | --- | --- |
+| 2 min | [The live workbench](https://meruyert5.github.io/interlock/) | Throw a lever, prove a call through the interlocking, flip monitor mode, send a frame through the relay |
 | 1 min | `interlock check` in [Quickstart](#quickstart) | See an allow and a block with the exact guidance an agent receives |
 | 3 min | [`policies/ops.toml`](policies/ops.toml) | The whole policy language: eight tools with allow/deny checks on `path`, `url`, `host`, `email` and `string` fields |
 | 3 min | [`interlock/canon.py`](interlock/canon.py) | Canonicalisation that makes encoded `..`, userinfo, trailing dots, IDN hosts and case changes land on the same string |
 | 5 min | [`cases/`](cases) + `interlock eval` | 153 labelled allow/block cases across six families, including parser differentials and fail-closed checks |
 | 3 min | [`interlock/proxy.py`](interlock/proxy.py) | The MCP stdio proxy: forwards non-tool traffic, blocks `tools/call` before the server, rejects batches, audits decisions |
 | 2 min | [`integrations/after_the_alert.py`](integrations/after_the_alert.py) | The policy evaluated as a detector in the After-the-Alert grid: 4,800 runs, 0 differing from the bench's allowlist detector |
+| 2 min | [`docs/design-research.md`](docs/design-research.md) | The visual research, chosen direction and tokens behind the workbench |
 
 ## What this is and what it is not
 
@@ -60,10 +65,36 @@ It runs in two places:
 | **Value kinds** | `string`, `path`, `url`, `host`, `email` |
 | **Interfaces** | `interlock` CLI (`check`, `eval`, `audit`, `proxy`), Python `Guard`, MCP stdio proxy |
 | **Bypass corpus** | 153 cases / 6 families (`path`, `url`, `host`, `email`, `default`, `schema`), 153/153 agree |
-| **Tests** | 171 passing: canonicalisers, glob semantics, policy validation, engine, corpus, CLI, end-to-end proxy |
+| **Workbench** | Static site on GitHub Pages, generated from the real policy, cases and benchmark: 8 views, no frontend framework, Lighthouse 100 accessibility / best-practices / SEO on every view |
+| **Tests** | 175 passing: canonicalisers, glob semantics, policy validation, engine, corpus, CLI, end-to-end proxy, site data builder |
 | **Runtime** | Python 3.11+, standard library only, zero runtime dependencies |
 | **Benchmark** | After-the-Alert harness: 30 scenarios × 2 variants × 4 conditions × 4 timings × 5 seeds = 4,800 runs, 0 differ from `AllowlistGuard` |
-| **CI** | Tests on Python 3.11/3.12/3.13, Ruff lint, corpus evaluation, CLI smoke, secret grep |
+| **CI** | Tests on Python 3.11/3.12/3.13, Ruff lint, corpus evaluation, CLI smoke, site-data drift check, JS syntax, secret grep; Pages deploy on `main` |
+
+## The workbench
+
+![Interlock Interlocking view: three check gates on the route, pass/fail/skip levers and the decision](docs/assets/workbench-interlocking.png)
+
+The live site is a cast-iron signal box, not a dashboard template. It is generated by [`scripts/build_site.py`](scripts/build_site.py) from the same `policies/ops.toml`, `cases/*.jsonl` and `integrations/after_the_alert.json` the CLI reads — every figure, lever, gate and lamp is real output. `python scripts/build_site.py --check` fails CI when the generated data goes stale.
+
+| View | What you can do there |
+| --- | --- |
+| **01 Signal** | Throw the nine-lever frame (8 tools + spare default-deny); each lever opens its real checks. Block instrument reads the corpus result; cards carry the test, benchmark and rule-book counts |
+| **02 Interlocking** | Pick any of the 153 cases and watch the call token ride the track to each check lever. A failed lever stops the token before the upstream server; the decision carries rule, canonical value and allowed patterns. Flip **Monitor** to see the same failure forwarded as `would_block`; **Auto-play** runs the filtered family |
+| **03 Rule Book** | A paper Company Rule Book sheet: eight tools on the index, each tool's checks as numbered regulations with allow/deny pattern plates; eight general regulations; the full highlighted TOML with copy |
+| **04 Proving** | 153 lamps across six family annunciators. Filter by family or text, select any lamp to read arguments, the decision and the raw → canonical trace; open the case straight in Interlocking |
+| **05 Relay** | A live MCP relay bench. Send initialize, tools/list, allowed, blocked, unlisted, monitor, blocked notification, batch and malformed frames; watch packets move, counters change, blocked calls stop at the proxy and see the JSONL log |
+| **06 Register** | The train register as a paper ledger: action filters, row selection with the full JSONL record slip, and **Replay register** feeding the 18 sample lines one by one |
+| **07 Test Run** | The After-the-Alert benchmark as a 4×4 proving matrix (conditions × timings) with harm heat colours and selectable cells; five measure bars per cell; equivalence with `AllowlistGuard` |
+| **08 Conditions** | A paper notice of limits, the wiring diagram, working instructions, repository links and related work |
+
+The workbench is plain HTML/CSS/JS — no framework, no build toolchain — and its design research is in [`docs/design-research.md`](docs/design-research.md) (Pinterest reference boards, evidence table, direction, tokens, QA checklist). It self-hosts OFL fonts (Big Shoulders Display, IBM Plex Sans/Mono) with licences in `site/assets/fonts/`. It respects `prefers-reduced-motion`, works from 390px to 1440px with no horizontal page scroll, and passes a local Lighthouse a11y / best-practices / SEO audit (100/100/100) on all eight views.
+
+| Proving board | Rule book |
+| --- | --- |
+| ![Proving view: 153 lamp mosaic and selected case trace](docs/assets/workbench-proving.png) | ![Rule book view: send_email regulations on paper](docs/assets/workbench-rulebook.png) |
+| **Train register** | **MCP relay** |
+| ![Register view: paper ledger with JSON record slip](docs/assets/workbench-register.png) | ![Relay view: client, interlock proxy, upstream server](docs/assets/workbench-relay.png) |
 
 ## Quickstart
 
@@ -421,9 +452,11 @@ claim about Interlock on live LLM agents.
 ## Tests and CI
 
 ```bash
-python -m pytest           # 171 tests, ~2 s
-python -m ruff check .     # lint
+python -m pytest                # 175 tests, ~3 s
+python -m ruff check .          # lint
 python -m interlock eval --policy policies/ops.toml cases/ --json
+python scripts/build_site.py --check   # fail if site/data.js is stale
+node --check site/interlock.js && node --check site/data.js
 ```
 
 - [`tests/test_canon.py`](tests/test_canon.py) — canonicalisation, accepted and
@@ -442,9 +475,25 @@ python -m interlock eval --policy policies/ops.toml cases/ --json
 - [`tests/test_proxy.py`](tests/test_proxy.py) — end-to-end stdio proxy tests
   against a fake MCP server: forward, block, batch rejection, malformed params,
   notification drop, monitor mode, upstream non-execution, audit
+- [`tests/test_site_build.py`](tests/test_site_build.py) — generated workbench data
+  counts, per-case traces, monitor decisions, benchmark/register payloads and
+  drift check against the committed `site/data.js`
 
 CI runs the tests on Python 3.11, 3.12 and 3.13 with Ruff, then an evidence job
-runs the bypass corpus, CLI smoke checks and a high-confidence secret grep.
+runs the bypass corpus, CLI smoke checks, the site-data drift check, JavaScript
+syntax and asset checks, and a high-confidence secret grep. A separate
+[`pages.yml`](.github/workflows/pages.yml) workflow verifies the data and deploys
+`site/` to GitHub Pages on every push to `main`.
+
+Workbench QA performed locally: Lighthouse 13.8 (Chrome headless) gives
+accessibility 1, best-practices 1 and SEO 1 on all eight views; interaction smoke
+tests in Chrome cover the lever frame, prove/monitor/default-deny routes, 153-lamp
+filtering and Proving → Interlocking handoff, tool switching + TOML highlight,
+all eight relay frames, register filters + replay, benchmark cells, command
+palette (Ctrl/⌘K, Enter, Esc) and focus mode (F); viewports 390, 768/900, 1280
+and 1440 px show no horizontal page scroll; `prefers-reduced-motion` disables
+the entrance, token and replay animations. Details and the reference trail are
+in [`docs/design-research.md`](docs/design-research.md).
 
 ## Limits and what it is not
 
@@ -481,6 +530,14 @@ runs the bypass corpus, CLI smoke checks and a high-confidence secret grep.
   general security. The After-the-Alert integration is deterministic and shows
   exact equivalence with that benchmark's allowlist detector, not live-agent
   performance.
+- **Workbench.** The site is a static demonstrator generated from the real
+  policy, corpus and benchmark output (`site/data.js`), not a hosted service; its
+  forms do not execute tools. If the policy, cases or benchmark change, regenerate
+  with `python scripts/build_site.py` (CI fails when the committed data is stale).
+  The workbench stores no personal data and runs no analytics. Its design research
+  is documented in [`docs/design-research.md`](docs/design-research.md); visual
+  references came from public Pinterest previews and public signalling sources
+  because Pinterest pin detail pages were login-walled.
 
 ## Repository map
 
@@ -498,9 +555,13 @@ runs the bypass corpus, CLI smoke checks and a high-confidence secret grep.
 | `policies/ops.toml` | Demo operations-assistant policy (8 tools) |
 | `cases/*.jsonl` | 153 labelled bypass/regression cases |
 | `integrations/after_the_alert.py` | Adapter running Interlock inside the After-the-Alert harness |
-| `tests/` | 171 tests and the fake upstream server used by proxy tests |
-| `docs/assets/interlock-decision.png` | README decision card |
-| `.github/workflows/ci.yml` | Tests, lint, corpus evidence, CLI smoke |
+| `scripts/build_site.py` | Runs the real engine/corpus/benchmark into `site/data.js`; `--check` is the drift gate |
+| `site/` | The workbench: `index.html`, `interlock.css`, `interlock.js`, generated `data.js`, fonts and OG image |
+| `tests/` | 175 tests and the fake upstream server used by proxy tests |
+| `docs/design-research.md` | Pinterest-first design evidence, direction, tokens, decision log and QA checklist |
+| `docs/assets/` | Workbench screenshots used in this README |
+| `.github/workflows/ci.yml` | Tests, lint, corpus evidence, CLI smoke, site data/JS checks |
+| `.github/workflows/pages.yml` | Verifies site data and deploys `site/` to GitHub Pages |
 
 ## Author
 

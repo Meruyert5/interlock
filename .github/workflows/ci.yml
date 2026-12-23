@@ -28,7 +28,7 @@ jobs:
       - run: python -m pytest -q
 
   evidence:
-    name: corpus / policy / cli
+    name: corpus / policy / cli / site
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +36,9 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: python -m pip install -e .
       - name: Bypass corpus (must have zero misses)
         run: python -m interlock eval --policy policies/ops.toml cases/
@@ -48,6 +51,21 @@ jobs:
           python -m interlock check --policy policies/ops.toml --tool read_file --args '{"path": "/etc/passwd"}'
           code=$?
           test "$code" -eq 2
+      - name: Workbench data matches the policy and corpus
+        run: python scripts/build_site.py --check
+      - name: Workbench JavaScript syntax
+        run: |
+          node --check site/data.js
+          node --check site/interlock.js
+      - name: Workbench assets present
+        run: |
+          test -f site/index.html
+          test -f site/.nojekyll
+          test -f site/interlock.css
+          test -f site/assets/og.png
+          test -f site/assets/favicon.svg
+          test -f site/assets/fonts/BigShouldersDisplay.woff2
+          test -f site/assets/fonts/IBMPlexSans.woff2
       - name: No high-confidence secrets
         run: |
           if git grep -nE 'AKIA[0-9A-Z]{16}|gho_[A-Za-z0-9]{20,}|-----BEGIN (RSA|OPENSSH) PRIVATE KEY-----' -- . ':!README.md'; then
