@@ -12,10 +12,10 @@
   const esc = (value) =>
     String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 
-  const INK = "#16201A";
-  const CREAM = "#F7F0DD";
+  const INK = "#1A251E";
+  const CREAM = "#F7F0DC";
   const YELLOW = "#FFC81E";
-  const RED = "#D53A1E";
+  const RED = "#C63A20";
 
   /* ------------------------------------------------------------ static numbers + policy */
 
@@ -23,6 +23,43 @@
     const key = el.dataset.count;
     if (D.meta[key] !== undefined) el.textContent = String(D.meta[key]);
   });
+
+  /* rail numerals count up once when the rail enters view */
+  const rail = $(".rail");
+  const railNums = rail ? $$("[data-count]", rail) : [];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (rail && railNums.length && "IntersectionObserver" in window && !reduced) {
+    const targets = railNums.map((el) => ({ el, to: Number(el.textContent) || 0 }));
+    const run = () => {
+      const started = performance.now();
+      const dur = 950;
+      const step = (now) => {
+        const p = Math.min(1, (now - started) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        targets.forEach(({ el, to }) => {
+          el.textContent = String(Math.round(to * eased));
+        });
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          targets.forEach(({ el, to }) => {
+            el.textContent = String(to);
+          });
+        }
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          io.disconnect();
+          run();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(rail);
+  }
 
   const excerpt = $("#policy-excerpt");
   if (excerpt) excerpt.textContent = D.policyExcerpt;
@@ -35,10 +72,11 @@
       .map((check, i) => {
         const x = i * 15;
         const dashed = check.optional ? ' stroke-dasharray="3.4 2.6"' : "";
-        const top = check.optional ? "#F7F0DD" : "#C9D4D2";
-        const bottom = check.optional ? "#F7F0DD" : "#F0B146";
-        return `<rect x="${x}" y="2" width="11" height="14" rx="2.5" fill="${top}" stroke="${INK}" stroke-width="2.4"${dashed}/>
-          <rect x="${x}" y="19" width="11" height="15" rx="2.5" fill="${bottom}" stroke="${INK}" stroke-width="2.4"${dashed}/>`;
+        const stroke = check.optional ? "#2B4BC4" : INK;
+        const top = check.optional ? "#F7F0DC" : "#C3D2DD";
+        const bottom = check.optional ? "#F7F0DC" : "#F0B146";
+        return `<rect x="${x}" y="2" width="11" height="14" rx="2.5" fill="${top}" stroke="${stroke}" stroke-width="2.4"${dashed}/>
+          <rect x="${x}" y="19" width="11" height="15" rx="2.5" fill="${bottom}" stroke="${stroke}" stroke-width="2.4"${dashed}/>`;
       })
       .join("");
     return `<svg class="pin-glyph" viewBox="0 0 ${width} 36" width="${width}" height="36" aria-hidden="true" focusable="false">${pins}</svg>`;
@@ -206,7 +244,7 @@
       const cls = `lk-stack${fail ? " is-binding" : ""}${ghost ? " is-ghost" : ""}`;
       const labelY = i % 2 === 0 ? 38 : 14;
       const wire = springPath(x, 120, top - 2);
-      const capFill = ghost ? "#F7F0DD" : "url(#lkSteelPat)";
+      const capFill = ghost ? "#F7F0DC" : "url(#lkSteelPat)";
       const capDash = ghost ? ' stroke-dasharray="8 6"' : "";
       const label = `<line class="lk-leader" x1="${x}" y1="${labelY + 10}" x2="${x}" y2="82"/>
         <circle class="lk-ring" cx="${x}" cy="88" r="5.5"/>
@@ -265,8 +303,8 @@
           <line x1="0" y1="0" x2="0" y2="9" stroke="${INK}" stroke-width="2" opacity=".1"/>
         </pattern>
         <pattern id="lkSteelPat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-          <rect width="7" height="7" fill="#C9D4D2"/>
-          <circle cx="2.4" cy="2.4" r="1.9" fill="#5E7373" opacity=".5"/>
+          <rect width="7" height="7" fill="#C3D2DD"/>
+          <circle cx="2.4" cy="2.4" r="1.9" fill="#3E5C7A" opacity=".5"/>
         </pattern>
         <pattern id="lkBrassPat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
           <rect width="7" height="7" fill="#F0B146"/>
@@ -319,7 +357,7 @@
 
       <!-- keyway slot + shear line -->
       <rect x="180" y="270" width="746" height="50" rx="10" fill="${INK}"/>
-      <line x1="192" y1="${SHEAR}" x2="960" y2="${SHEAR}" stroke="${INK}" stroke-width="4" stroke-dasharray="12 9"/>
+      <line class="lk-shear" x1="192" y1="${SHEAR}" x2="960" y2="${SHEAR}" stroke="${INK}" stroke-width="4" stroke-dasharray="12 9"/>
 
       <!-- empty housing for an unlisted tool -->
       ${emptyBox}
@@ -351,7 +389,7 @@
       <!-- machined bolt in its guide -->
       <rect class="lk-guide" x="972" y="244" width="212" height="124" rx="12"/>
       <g class="lk-bolt${open ? " lk-bolt--open" : ""}">
-        <rect x="962" y="258" width="150" height="94" rx="10" fill="#C9D4D2"/>
+        <rect x="962" y="258" width="150" height="94" rx="10" fill="#C3D2DD"/>
         <g clip-path="url(#lkClipBolt)">
           <rect x="962" y="258" width="150" height="94" fill="url(#lkSteelPat)"/>
           <rect x="974" y="268" width="126" height="9" rx="4.5" fill="${CREAM}" opacity=".9"/>
@@ -359,7 +397,7 @@
           <circle cx="1068" cy="304" r="19" fill="${INK}"/>
         </g>
         <circle cx="1068" cy="304" r="19" fill="${INK}" stroke="${INK}" stroke-width="4"/>
-        <circle cx="1068" cy="304" r="7.5" fill="#C9D4D2"/>
+        <circle cx="1068" cy="304" r="7.5" fill="#C3D2DD"/>
         <rect x="962" y="258" width="150" height="94" rx="10" fill="none" stroke="${INK}" stroke-width="5.5"/>
       </g>
 

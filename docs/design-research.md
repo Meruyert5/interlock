@@ -73,10 +73,19 @@ engine's own.*
 
 **The visual world**
 
-- **Field:** saturated signal yellow `#FFC81E`, finished with a faint noise
-  grain, deep green-black ink `#16201A`, cream paper `#F7F0DD`, brick red
-  `#C23117` / `#D53A1E` and pine green `#13653E`. No dark-mode dashboard, no
-  cream serif, no soft cards, no rounded glass.
+- **Field:** warm signal yellow `#F0C657`, finished with a faint noise grain,
+  softened ink `#1A251E`, cream paper `#F7F0DC`, brick red `#B2331B` / `#C63A20`
+  and pine green `#14653F`. A cobalt `#2B4BC4` / `#233BA3` is the extra spot
+  accent. No dark-mode dashboard, no cream serif, no soft cards, no rounded
+  glass. The field was pulled back from an earlier `#FFC81E` so a full page of
+  yellow no longer strains the eye, while the illustrated key keeps `#FFC81E`
+  and pops against both the field and the cream plates.
+- **Accent system:** spot colours do real work — red for blocked / fail and the
+  brick-red hero lines, green for allowed / pass and the cleared shear line,
+  cobalt for optional / unreached (ghost stacks are dashed in blue) and inline
+  code, plus colour ticks in the facts rail, coloured verb words in the rule
+  book (Cut red, Read cobalt, Turn green), brick-red periods on section
+  headings and a five-swatch footer bar.
 - **Print language:** one hard offset shadow per card (ink on yellow, yellow on
   ink), thick 3 px ink rules, registration crosses, figure bars (`FIG. 01 — PIN
   STACK / EXPLODED`), halftone dot fills, flat two/three-tone parts with heavy
@@ -85,15 +94,24 @@ engine's own.*
 - **Type:** Alfa Slab One for display (the claim, section headers, verdicts,
   figures), Archivo (variable width/weight) for copy and caption strips,
   Fragment Mono for code, calls, messages and facts. Captions are uppercase
-  Archivo — mono is reserved for machine data.
+  Archivo — mono is reserved for machine data. Slab maxima were eased a touch
+  from the first pass (hero 5.25 rem, section 3.35 rem) with 0.9 / 0.95 leading
+  and 1.6 body leading.
 - **Composition:** a claim-led poster hero — *Every call / checked. / Every
   block / explained.* in ink and brick red — beside **Fig. 01**, a cream plate
-  with the exploded pin stack over a yellow halftone disc. An ink facts rail
+  with the exploded pin stack over a halftone disc. An ink facts rail
   (`153/153`, `8`, `11`, `0`) separates it from a full-width cream sheet
   (**Fig. 02**) holding the cutaway, the yellow key rack and a three-column
   readout. The rule book is an open cream spread with a ruled pinning chart;
   the bench is an ink band with a cream terminal card and hard yellow shadow;
   the footer is a print colour bar.
+- **Motion:** the hero plate assembles once on load (key slides in, cap,
+  spring, driver and key pin drop in turn); the rail numerals count up the
+  first time the rail is seen; choosing a key slides it in (`lk-in`) then
+  either **turns** it (`lk-turn`, allowed — shear line green, bolt out) or
+  makes it **jam** (`lk-bind`, blocked — key jolts, binding pin and stack jolt,
+  red); the verdict pops in at 0.34 s; hover lifts the plate and tilts a rack
+  key. All of it lives inside `prefers-reduced-motion: no-preference`.
 
 **What the figures do**
 
@@ -123,18 +141,19 @@ unrelated projects. Total: four page sections, one interactive, one page.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--yellow` | `#ffc81e` | page field, slab figures, chosen key, prompt blocks |
-| `--ink` | `#16201a` | type, strips, housing, bench band |
-| `--ink-2` / `--muted` | `#334136` / `#465446` | copy / captions (≥ 4.9:1 on yellow, 6:1 on cream) |
-| `--cream` / `--cream-2` | `#f7f0dd` / `#efe4c9` | plates, sheets, message boxes |
-| `--red` / `--red-ink` | `#d53a1e` / `#a92810` | blocked verdict, binding pin / small red text |
-| `#c23117` | brick red | hero display line (3.6:1 large text on yellow) |
-| `--green` | `#13653e` | allowed verdict, pass badges, terminal output |
-| Halftone fills | steel `#c9d4d2` + `#5e7373`, brass `#f0b146` + `#b9771f`, key `#ffc81e` + `#e28e17` | patterned SVG dots on every machined part |
+| `--field` | `#f0c657` | warm page ground |
+| `--yellow` | `#fbc63c` | accent: rack strip, slab figures, labels, prompt blocks |
+| `--ink` | `#1a251e` | type, strips, housing, bench band |
+| `--ink-2` / `--muted` | `#37453b` / `#4c5a4e` | copy / captions (≥ 4.9:1 on field, 6:1 on cream) |
+| `--cream` / `--cream-2` | `#f7f0dc` / `#ede2c6` | plates, sheets, message boxes |
+| `--red` / `--red-ink` / `--red-display` / `--red-bright` | `#c63a20` / `#962711` / `#b2331b` / `#f0593a` | blocked fills / small text / hero display / on-ink accents |
+| `--blue` / `--blue-ink` / `--blue-bright` | `#2b4bc4` / `#233ba3` / `#5b7cfa` | optional + unreached state, code chips, links, on-ink swatches |
+| `--green` | `#14653f` | allowed verdict, pass badges, cleared shear line, terminal output |
+| Halftone fills | steel `#c3d2dd` + `#3e5c7a`, brass `#f0b146` + `#b9771f`, key `#ffc81e` + `#e28e17` | patterned SVG dots on every machined part |
 | Type | Alfa Slab One 400 · Archivo 100–900 / stretch 62–125% · Fragment Mono 400 | display · copy + captions · code and data |
-| Scale | H1 `clamp(42px, 5.9vw, 5.6rem)` set four lines; H2 `clamp(2.1rem, 4.2vw, 3.7rem)`; body 17 px; hero plate 500 px; sheet cutaway spans the 1240 px sheet | poster hierarchy, legible figures |
-| Geometry | 0 px on buttons/tags, 4–8 px on plates and sheets; borders 3 px; hard shadows 5–16 px offset, no blur | print poster, not app chrome |
-| Motion | key slide 500 ms with overshoot · pin settle 300 ms (+60 ms stagger) · bolt 340 ms · bind jolt 300 ms · verdict 180 ms | skipped under `prefers-reduced-motion`; initial render static |
+| Scale | H1 `clamp(42px, 5.6vw, 5.25rem)` set four lines at 0.9 leading; H2 `clamp(2rem, 3.9vw, 3.35rem)` at 0.95; body 17 px / 1.6; captions 11 px; hero plate 500 px; cutaway spans the 1240 px sheet | poster hierarchy without shouting |
+| Geometry | 0 px on buttons/tags, 4–8 px on plates and sheets; borders 3 px; hard shadows 5–14 px offset, no blur (mobile 8–9 px) | print poster, not app chrome |
+| Motion | plate load-in: key 700 ms + parts 450 ms staggered · rail count-up 950 ms on first view · key slide 520 ms → turn 500 ms (allow) or bind 420 ms (block) · pin settle 320 ms (+60 ms stagger) · binding jolt 360 ms · bolt 380 ms at 0.72 s · shear pulse 550 ms · verdict 220 ms at 0.34 s | all skipped under `prefers-reduced-motion: reduce`; initial render static |
 
 Fonts are self-hosted woff2 with OFL licences in `site/assets/fonts/`
 (`AlfaSlabOne.woff2`, `Archivo.woff2`, `FragmentMono.woff2`). Every figure is
@@ -144,10 +163,12 @@ inline or generated SVG — no raster art and no generated images.
 
 | Choice | Decision | Trade-off |
 | --- | --- | --- |
-| World | Signal-yellow screenprint manual rather than porcelain editorial or dark dashboard. | Saturated field earns boldness; cream sheets and the ink bench band give the eye rests. |
+| World | Warm signal-yellow screenprint manual rather than porcelain editorial or dark dashboard. | Saturated field earns boldness; cream sheets and the ink bench band give the eye rests. |
+| Palette | Field softened to `#F0C657`, ink to `#1A251E`; cobalt added as a third spot accent beside red and green. | Calmer over a full page; the yellow key stays brighter (`#FFC81E`) so the subject still pops. |
+| Motion | Key choreography (slide → turn or bind), hero plate assembly on load, counting rail, hover lifts, delayed verdict pop. | Everything lives in `prefers-reduced-motion: no-preference`; the initial stage stays static and the verdict is announced immediately. |
 | Hero | Claim-led four-line slab headline (ink + brick red) beside Fig. 01, with `Interlock` in the masthead and a facts rail below. | Deviates from the "two-line headline" heuristic by design; a poster stack carries more scale than a two-line fit. |
 | Figures | One system for all art: thick ink outlines, flat halftone fills, hard offset shadows, registration crosses, ringed leaders. | No soft gradients or blur; every state must be shown through shape and colour, not lighting. |
-| Cutaway | One stack per check at full sheet width; pass on the shear line, fail lifted 20 units and red, optional/unreached dashed, unlisted tool empty. | Physics is stylised and labelled; the readout always gives the engine's own result. |
+| Cutaway | One stack per check at full sheet width; pass on the shear line, fail lifted 20 units and red, optional/unreached dashed in cobalt, unlisted tool empty. | Physics is stylised and labelled; the readout always gives the engine's own result. |
 | Mobile cutaway | SVG labels hidden below 760 px; the readout below carries ids, kinds, states and reasons. | Phones see the bold mechanism without labels; facts stay complete and legible. |
 | Key rack | Idle keys are blank cream shapes; the chosen key is painted yellow on an ink tile. | One accent per state; no hover-only affordances. |
 | Rule book | Cream spread with open editorial text and a ruled chart carrying pin-stack glyphs and highlighted `%2e%2e`. | No card around the chart; rules and rhythm carry it. |
@@ -160,7 +181,7 @@ inline or generated SVG — no raster art and no generated images.
 - [x] Contrast verified by Lighthouse accessibility (1) and token choices; state colours always carry a word as well as a colour.
 - [x] Responsive at 390, 768, 1024 and 1440 px: `scrollWidth == clientWidth`, no uncontained overflowing element; 320 px reflow checked at 32 px root type.
 - [x] Keyboard/focus: real `<button>` keys with `aria-pressed`, visible focus rings, native `<details>`, skip link, concise `role="status"` announcement on key change.
-- [x] `prefers-reduced-motion: reduce`: key slide, pin settle, bolt slide, jolt and verdict fade do not run; the final state renders immediately.
+- [x] `prefers-reduced-motion: reduce`: plate assembly, rail count-up, key slide/turn/bind, pin settle, bolt slide, jolt, shear pulse and verdict pop do not run; the final state renders immediately.
 - [x] No lorem, no placeholder brands, no invented figures: counts and verdicts come from `site/data.js`, built by `scripts/build_site.py`.
 - [x] Lighthouse 13.8.0 (Chrome headless): accessibility 1, best-practices 1, SEO 1; no failed audits.
 - [x] taste-skill `look.mjs` (5 viewports + strip + reflow): no layout findings; only the deliberate four-line headline and the fewer-than-eight-sections depth note remain.
@@ -171,8 +192,9 @@ inline or generated SVG — no raster art and no generated images.
 | --- | --- |
 | Keys clicked in Chrome | K-01 allow (`Allowed`, `read-scope` pass, bolt out); K-02 `http_get` blocked (`get-url`, cut `%2e%2e` → `/admin`, allowed patterns listed); K-03 deny beats allow (`read-scope`, `/workspace/secrets/api.txt`); K-04 allow with `to-domain` pass, `subject-filter` pass, `attachments-scope` skipped; K-05 blocked (`subject-filter` binds red, `attachments-scope` not reached, 3 stacks); K-06 host lookalike blocked (`remote-host`); K-07 unlisted tool (`default-deny`, no pin stack, empty housing, uncut blade). All match `Guard.authorize()`. |
 | Console | 0 page errors |
-| Viewports | 390 / 768 / 1024 / 1440 px: all pass, no overflow (doc heights 5155 / 4641 / 3940 / 3819 px); phone nav one row; rack 4 columns on phones, 7 on tablet and desktop |
-| `look.mjs` | 1440 / 390 / 1024 / 768 / 320 px in 5.8 s; reflow, mono-label, ordinal findings fixed across passes |
+| Motion | Hero plate runs `hx-key-in` / `hx-drop` on load; rail counts `153 → 106 → 153`; allowed keys run `lk-in, lk-turn` with green shear; blocked keys run `lk-in, lk-bind` with red binding stack; bolt runs `lk-bolt` at 0.72 s; reduced-motion leaves the stage static (`is-static`) |
+| Viewports | 390 / 768 / 1024 / 1440 px: all pass, no overflow (doc heights 5414 / 4655 / 3950 / 3800 px); phone nav one row; rack 4 columns on phones, 7 on tablet and desktop |
+| `look.mjs` | 1440 / 390 / 1024 / 768 / 320 px in 8.5 s; reflow, mono-label, ordinal findings fixed across passes |
 | `python -m pytest` | 174 passed |
 | `python scripts/build_site.py --check` | up to date |
 | `node --check site/interlock.js site/data.js` | syntax OK |
